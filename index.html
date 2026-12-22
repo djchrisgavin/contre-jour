@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CONTREJOUR — After club à Marseille</title>
-  <meta name="description" content="CONTREJOUR, after club à Marseille. Retrouvez le line-up, les prochaines dates et les infos pour le prochain after à Marseille.">
+  <meta name="description" content="CONTREJOUR, after club à Marseille. Retrouvez le line-up, les prochaines dates et les infos pour le prochain événement à Marseille.">
   <meta name="theme-color" content="#0b0909">
   <meta property="og:image" content="https://contre-jour.club/favicon.png">
   <meta property="og:type" content="website">
@@ -110,6 +110,22 @@
     .poster-month { display: block; margin-top: .5rem; font: 900 clamp(1.6rem, 3.1vw, 2.7rem)/1 var(--display); letter-spacing: -.045em; }
     .poster-info { display: flex; flex-direction: column; gap: .35rem; margin-top: 2.5rem; font: 600 .95rem/1.4 var(--mono); text-transform: uppercase; }
     .hours { font-weight: 400; }
+    .ticket-link {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: .7rem 1rem;
+      background: var(--paper);
+      color: var(--ink);
+      font: 600 .875rem/1.4 var(--mono);
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .ticket-link:hover { background: var(--red); color: var(--ink); }
+    .poster-link { display: flex; flex: 1; flex-direction: column; justify-content: space-between; text-decoration: none; }
+    .poster-link::after { position: absolute; inset: 0; content: ""; }
+    .poster-link:hover { color: var(--paper); }
+    .poster-ticket { margin-top: 1rem; text-decoration: underline; text-underline-offset: .25em; }
+    .poster-link:hover .poster-ticket { color: var(--red); }
     footer { border-top: 1px solid var(--rule); color: var(--muted); }
     @media (max-width: 39rem) {
       .wrap { width: calc(100% - 2rem); }
@@ -148,16 +164,17 @@
       <div class="wrap">
         <h1 id="titre"><img src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859"></h1>
         <p class="label">After club · Marseille</p>
-        <a href="#line-up" class="hero-link label">Prochain after</a>
+        <a href="#line-up" class="hero-link label">Next event</a>
       </div>
     </section>
     <!-- Pour un prochain line-up, ajouter un <template> avec les artistes dans le <li> de la date. -->
     <section class="next" id="line-up" aria-labelledby="prochain">
       <div class="wrap next-grid">
         <div>
-          <h2 class="label accent" id="prochain">Prochain after</h2>
+          <h2 class="label accent" id="prochain">Next event</h2>
           <time class="date" datetime="2027-01-23T06:00:00+01:00">Sam. 23 jan.</time>
           <p id="after-details">06h – midi · Marseille</p>
+          <a class="ticket-link" id="next-ticket" href="https://shotgun.live/fr/events/contre-jour-after-techno">Voir sur Shotgun</a>
         </div>
         <div class="line-up" id="after-artists">
           <h3 class="label">Line-up</h3>
@@ -170,25 +187,43 @@
         <h2 id="agenda">Les dates</h2>
         <ul class="dates" aria-label="Dates 2027">
           <li class="date-poster">
-            <time class="poster-date" datetime="2027-01-31" aria-label="31 janvier">
+            <a class="poster-link" href="https://shotgun.live/fr/events/contre-jour-after-techno-2" aria-label="31 janvier — voir sur Shotgun">
+              <time class="poster-date" datetime="2027-01-31" aria-label="31 janvier">
               <span class="poster-day">31</span>
               <span class="poster-month">Janvier</span>
-            </time>
-            <div class="poster-info"><span>Dimanche</span><span class="hours">05h – midi</span></div>
+              </time>
+              <div class="poster-info">
+                <span>Dimanche</span>
+                <span class="hours">05h – midi</span>
+                <span class="poster-ticket">Shotgun</span>
+              </div>
+            </a>
           </li>
           <li class="date-poster">
-            <time class="poster-date" datetime="2027-02-07" aria-label="7 février">
+            <a class="poster-link" href="https://shotgun.live/fr/events/contre-jour-after-techno-3" aria-label="7 février — voir sur Shotgun">
+              <time class="poster-date" datetime="2027-02-07" aria-label="7 février">
               <span class="poster-day">07</span>
               <span class="poster-month">Février</span>
-            </time>
-            <div class="poster-info"><span>Dimanche</span><span class="hours">05h – midi</span></div>
+              </time>
+              <div class="poster-info">
+                <span>Dimanche</span>
+                <span class="hours">05h – midi</span>
+                <span class="poster-ticket">Shotgun</span>
+              </div>
+            </a>
           </li>
           <li class="date-poster">
-            <time class="poster-date" datetime="2027-02-21" aria-label="21 février">
+            <a class="poster-link" href="https://shotgun.live/fr/events/contre-jour-after-techno-4" aria-label="21 février — voir sur Shotgun">
+              <time class="poster-date" datetime="2027-02-21" aria-label="21 février">
               <span class="poster-day">21</span>
               <span class="poster-month">Février</span>
-            </time>
-            <div class="poster-info"><span>Dimanche</span><span class="hours">05h – midi</span></div>
+              </time>
+              <div class="poster-info">
+                <span>Dimanche</span>
+                <span class="hours">05h – midi</span>
+                <span class="poster-ticket">Shotgun</span>
+              </div>
+            </a>
           </li>
         </ul>
       </div>
@@ -203,6 +238,7 @@
   <script>
     // Bascule vers l’édition suivante après midi, heure de Marseille.
     const nextDate = document.querySelector('.next time');
+    const nextTicket = document.querySelector('#next-ticket');
     const eventRows = [...document.querySelectorAll('.dates li')];
     const endOfAfter = (date) => Date.parse(date.slice(0, 10) + 'T12:00:00+01:00');
     if (Date.now() >= endOfAfter(nextDate.dateTime)) {
@@ -218,11 +254,13 @@
         }).format(new Date(date + 'T12:00:00+01:00'));
         document.querySelector('#after-details').textContent =
           row.querySelector('.hours').textContent + ' · Marseille';
+        nextTicket.href = row.querySelector('.poster-link').getAttribute('href');
         const lineup = row.querySelector('template');
         if (lineup) document.querySelector('#after-artists p').replaceWith(lineup.content.cloneNode(true));
       } else {
         document.querySelector('#prochain').textContent = 'Programmation';
         nextDate.hidden = true;
+        nextTicket.hidden = true;
         document.querySelector('#after-details').textContent = 'Nouvelles dates à venir';
         document.querySelector('#after-artists').hidden = true;
       }
