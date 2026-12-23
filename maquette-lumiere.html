@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#160403">
+  <title>CONTREJOUR — Maquette lumière fixe</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #fff3df;
+      --black: #0c0807;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --display: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body { margin: 0; color: var(--paper); background: #210504; font: 1rem/1.5 system-ui, sans-serif; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid var(--paper); outline-offset: 6px; }
+    h1, h2, p { margin: 0; }
+    .light-scene {
+      position: fixed;
+      z-index: -2;
+      inset: 0;
+      pointer-events: none;
+      background: #2b0805 url("lumiere-rouge.jpg") right center / cover no-repeat;
+    }
+    .light-scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 61% 49%,
+        #fffff5f2 0%, #fff8e4d9 2%, #fff0c994 7%,
+        #ffb26744 18%, #fd2a101c 35%, transparent 58%);
+      mix-blend-mode: screen;
+    }
+    .light-scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #0d030361, transparent 27%, transparent 75%, #17040342);
+    }
+    .wrap { width: min(100% - 4.5rem, 84rem); margin-inline: auto; }
+    .label { font: 600 .875rem/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+    .site-header {
+      position: fixed;
+      z-index: 5;
+      inset: 0 0 auto;
+      padding-block: 1.15rem;
+      background: linear-gradient(#140504cf, #14050422);
+    }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .header-logo { display: block; width: 10rem; height: auto; }
+    .header-inner nav { display: flex; gap: 1.8rem; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 7rem 3rem;
+      position: relative;
+    }
+    .hero h1 { width: 100%; }
+    .hero-logo {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: brightness(0) drop-shadow(0 0 1px #fff3d4d9) drop-shadow(0 0 12px #fff3d440);
+    }
+    .hero-subtitle { margin-top: 1.4rem; text-shadow: 0 2px 12px #180503; }
+    .hero-bottom {
+      position: absolute;
+      bottom: 3rem;
+      inset-inline: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+    }
+    .hero-bottom time { display: block; margin-top: .35rem; font-size: 1.25rem; font-weight: 650; }
+    .hero-bottom a { text-decoration: none; text-shadow: 0 2px 10px #150604; }
+    .scroll-cue { font: 500 .875rem/1.4 var(--mono); text-transform: uppercase; text-underline-offset: .3em; }
+    .event {
+      position: relative;
+      min-height: 94vh;
+      min-height: 94svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 7rem 5rem;
+    }
+    .event-label { margin-bottom: 2rem; text-shadow: 0 2px 12px #150604; }
+    .event time { display: flex; align-items: baseline; justify-content: center; gap: clamp(1rem, 3vw, 3rem); text-transform: uppercase; }
+    .day {
+      color: var(--black);
+      font: 950 clamp(11rem, 32vw, 31rem)/.78 var(--display);
+      letter-spacing: -.09em;
+      margin-left: -.08em;
+      -webkit-text-stroke: .6px #fff0d64d;
+      text-shadow: 0 0 22px #fff0c026;
+    }
+    .month {
+      font: 950 clamp(2.4rem, 6vw, 6rem)/.9 var(--display);
+      letter-spacing: -.065em;
+      color: var(--black);
+      -webkit-text-stroke: .5px #fff0d666;
+      text-shadow: 0 0 16px #fff1ce3d;
+    }
+    .event-rail {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 1.5rem;
+      align-items: center;
+      margin-top: 3.5rem;
+      padding: 1.4rem 1.6rem;
+      background: #0c0807ed;
+      box-shadow: 0 20px 70px #08020155;
+    }
+    .event-meta { display: grid; gap: .3rem; }
+    .event-meta span:last-child { color: #d3c4b8; font: 400 1rem/1.4 var(--mono); }
+    .line-up { font-size: 1rem; }
+    .ticket { font: 600 .875rem/1.4 var(--mono); text-transform: uppercase; text-underline-offset: .35em; }
+    .ticket:hover { color: #ff9a76; }
+    .event:nth-of-type(3) .event-rail { width: 90%; margin-left: auto; }
+    .event:nth-of-type(4) .event-rail { width: 90%; }
+    .event:nth-of-type(5) .event-rail { width: 90%; margin-left: auto; }
+    .site-footer { padding-block: 4rem 2rem; background: linear-gradient(transparent, #100403b3); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .footer-logo { display: block; width: 12rem; height: auto; }
+    @media (max-width: 46rem) {
+      .wrap { width: calc(100% - 2rem); }
+      .site-header { padding-block: 1rem; }
+      .header-logo { width: 8.5rem; }
+      .header-inner nav { gap: 1rem; }
+      .light-scene { background-position: 80% center; }
+      .light-scene::before { background: radial-gradient(ellipse at 56% 48%, #fffff5ee 0%, #fff0cac7 5%, #ffb26755 22%, transparent 59%); }
+      .hero-bottom { bottom: 2rem; }
+      .hero-bottom time { font-size: 1rem; }
+      .hero-logo { filter: brightness(0) drop-shadow(0 0 1px #fff3d4e6) drop-shadow(0 0 7px #fff3d473); }
+      .event { min-height: 86svh; padding-block: 6rem 3rem; }
+      .event time { flex-direction: column; align-items: center; gap: 1rem; }
+      .day { font-size: clamp(10rem, 53vw, 24rem); }
+      .month { font-size: clamp(2rem, 10.5vw, 4.2rem); }
+      .event-rail { grid-template-columns: 1fr auto; gap: 1rem; margin-top: 2.5rem; padding: 1.2rem; }
+      .line-up { grid-column: 1 / -1; grid-row: 2; padding-top: .6rem; border-top: 1px solid #fff3df26; color: #d3c4b8; }
+      .event:nth-of-type(n) .event-rail { width: 100%; margin-inline: 0; }
+      .footer-logo { width: 10rem; }
+    }
+    @media (max-width: 23rem) {
+      .header-logo { width: 7rem; }
+      .header-inner nav { gap: .7rem; font-size: .8rem; }
+      .ticket { max-width: 7rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body id="accueil">
+  <div class="light-scene" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#accueil" aria-label="CONTREJOUR, accueil"><img class="header-logo" src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859"></a>
+      <nav class="label" aria-label="Navigation principale">
+        <a href="#next">Next event</a>
+        <a href="#dates">Dates</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="titre">
+      <h1 id="titre"><img class="hero-logo" src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859"></h1>
+      <p class="hero-subtitle label">After club · Marseille</p>
+      <div class="hero-bottom">
+        <a href="#next"><span class="label">Next event</span><time datetime="2027-01-23T06:00:00+01:00">23 janvier · 06h – midi</time></a>
+        <a class="scroll-cue" href="#next">Défiler</a>
+      </div>
+    </section>
+    <section class="event wrap" id="next" aria-labelledby="janvier23">
+      <p class="event-label label">Next event</p>
+      <h2 id="janvier23"><time datetime="2027-01-23" aria-label="23 janvier"><span class="day">23</span><span class="month">Janvier</span></time></h2>
+      <div class="event-rail">
+        <p class="event-meta"><span class="label">Samedi · Marseille</span><span>06h – midi</span></p>
+        <p class="line-up">Line-up à venir</p>
+        <a class="ticket" href="https://shotgun.live/fr/events/contre-jour-after-techno">Voir sur Shotgun</a>
+      </div>
+    </section>
+    <section class="event wrap" id="dates" aria-labelledby="janvier31">
+      <p class="event-label label">Les dates</p>
+      <h2 id="janvier31"><time datetime="2027-01-31" aria-label="31 janvier"><span class="day">31</span><span class="month">Janvier</span></time></h2>
+      <div class="event-rail">
+        <p class="event-meta"><span class="label">Dimanche · Marseille</span><span>05h – midi</span></p>
+        <p class="line-up">Line-up à venir</p>
+        <a class="ticket" href="https://shotgun.live/fr/events/contre-jour-after-techno-2">Voir sur Shotgun</a>
+      </div>
+    </section>
+    <section class="event wrap" aria-labelledby="fevrier7">
+      <h2 id="fevrier7"><time datetime="2027-02-07" aria-label="7 février"><span class="day">07</span><span class="month">Février</span></time></h2>
+      <div class="event-rail">
+        <p class="event-meta"><span class="label">Dimanche · Marseille</span><span>05h – midi</span></p>
+        <p class="line-up">Line-up à venir</p>
+        <a class="ticket" href="https://shotgun.live/fr/events/contre-jour-after-techno-3">Voir sur Shotgun</a>
+      </div>
+    </section>
+    <section class="event wrap" aria-labelledby="fevrier21">
+      <h2 id="fevrier21"><time datetime="2027-02-21" aria-label="21 février"><span class="day">21</span><span class="month">Février</span></time></h2>
+      <div class="event-rail">
+        <p class="event-meta"><span class="label">Dimanche · Marseille</span><span>05h – midi</span></p>
+        <p class="line-up">Line-up à venir</p>
+        <a class="ticket" href="https://shotgun.live/fr/events/contre-jour-after-techno-4">Voir sur Shotgun</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="#accueil" aria-label="CONTREJOUR, accueil"><img class="footer-logo" src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859"></a>
+      <span class="label">Marseille</span>
+    </div>
+  </footer>
+</body>
+</html>
