@@ -96,7 +96,7 @@
     .hero-subtitle { margin-top: 1.4rem; text-shadow: 0 2px 12px #180503; }
     .hero-bottom {
       position: absolute;
-      bottom: 7.5rem;
+      bottom: 4.5rem;
       inset-inline: 0;
       display: flex;
       justify-content: space-between;
@@ -150,7 +150,7 @@
     .event:nth-of-type(3) .event-rail { width: 90%; margin-left: auto; }
     .event:nth-of-type(4) .event-rail { width: 90%; }
     .event:nth-of-type(5) .event-rail { width: 90%; margin-left: auto; }
-    .site-footer { padding-block: 4rem 8rem; background: linear-gradient(transparent, #100403b3); }
+    .site-footer { padding-block: 4rem 5.5rem; background: linear-gradient(transparent, #100403b3); }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .footer-logo { display: block; width: 12rem; height: auto; }
     @media (max-width: 46rem) {
@@ -160,7 +160,7 @@
       .header-inner nav { gap: 1rem; }
       .light-scene { background-position: 80% center; }
       .light-scene::before { background: radial-gradient(ellipse at 56% 48%, #fffff5ee 0%, #fff0cac7 5%, #ffb26755 22%, transparent 59%); }
-      .hero-bottom { bottom: 7.5rem; }
+      .hero-bottom { bottom: 4.5rem; }
       .hero-bottom time { font-size: 1rem; }
       .hero-logo { filter: brightness(0) drop-shadow(0 0 1px #fff3d4e6) drop-shadow(0 0 7px #fff3d473); }
       .event { min-height: 86svh; padding-block: 6rem 3rem; }
@@ -179,43 +179,49 @@
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+
     .radio {
       position: fixed;
       z-index: 8;
-      right: 1.25rem;
-      bottom: 1.25rem;
-      width: min(29rem, calc(100% - 2.5rem));
-      background: #100b0af5;
+      right: .75rem;
+      bottom: .75rem;
+      width: min(32rem, calc(100% - 1.5rem));
+      background: #100b0ac9;
       color: var(--paper);
-      box-shadow: 0 8px 35px #0a02024d;
     }
-    .radio-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .85rem; padding: .8rem; }
+    .radio-bar { display: flex; align-items: center; gap: .65rem; min-height: 2rem; padding: .2rem .65rem; }
     .radio button {
-      min-height: 2.75rem;
+      flex-shrink: 0;
+      min-height: 1.75rem;
       border: 0;
       border-radius: 0;
-      padding: .6rem;
-      font: 600 .875rem/1.3 var(--mono);
+      padding: .15rem 0;
+      background: transparent;
+      color: var(--paper);
+      font: 600 .875rem/1.2 var(--mono);
       cursor: pointer;
     }
     .radio button:disabled { cursor: default; opacity: .5; }
-    #radio-play { min-width: 4rem; background: var(--paper); color: var(--black); }
-    #radio-more, #radio-next { background: transparent; color: var(--paper); }
-    #radio-more { text-decoration: underline; text-underline-offset: .3em; }
-    .radio-current { min-width: 0; }
-    .radio-name { display: block; margin-bottom: .3rem; font: 500 .75rem/1.3 var(--mono); letter-spacing: .06em; }
-    #radio-title { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .875rem; text-decoration: none; }
+    #radio-play { min-width: 3rem; text-align: left; }
+    .radio-current { display: flex; align-items: center; gap: .6rem; min-width: 0; flex: 1; }
+    .radio-name { flex-shrink: 0; font: 500 .75rem/1.2 var(--mono); letter-spacing: .04em; }
+    #radio-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: .875rem; line-height: 1.2; text-decoration: none; }
     #radio-title:hover { text-decoration: underline; }
-    .radio-panel { padding: 0 .8rem .85rem; max-height: min(26rem, 65svh); overflow-y: auto; }
-    .radio-frame { display: block; border: 0; width: 100%; height: 166px; margin-bottom: .8rem; }
-    .radio-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
-    .radio-volume { display: flex; align-items: center; gap: .75rem; font: 500 .875rem/1.3 var(--mono); }
-    .radio-volume input { width: 7rem; accent-color: var(--paper); }
-    #radio-status { margin-top: .75rem; color: #d3c4b8; font-size: .875rem; }
+    .radio-volume { display: flex; flex-shrink: 0; align-items: center; }
+    .radio-volume input { width: 4.5rem; height: 1.75rem; margin: 0; accent-color: var(--paper); }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
     @media (max-width: 46rem) {
-      .radio { right: 1rem; bottom: 1rem; width: calc(100% - 2rem); }
-      .radio-bar { gap: .6rem; padding: .65rem; }
-      #radio-more { padding-inline: .35rem; }
+      .radio-bar { gap: .5rem; }
+      .radio-current { gap: .45rem; }
+      .radio-volume input { width: 3.25rem; }
     }
   </style>
 </head>
@@ -285,34 +291,32 @@
     </div>
   </footer>
 
+
   <aside class="radio" aria-label="CONTREJOUR Radio">
     <div class="radio-bar">
       <button id="radio-play" type="button" aria-label="Activer la radio" aria-pressed="false" disabled>Son</button>
       <div class="radio-current">
-        <span class="radio-name">CONTREJOUR RADIO</span>
-        <a id="radio-title" href="https://soundcloud.com/intercell/yanamaste-at-intercell-ade-2026" target="_blank" rel="noopener noreferrer">Yanamaste · Intercell ADE 2026</a>
+        <span class="radio-name">RADIO</span>
+        <a id="radio-title" href="https://soundcloud.com/intercell/yanamaste-at-intercell-ade-2026" target="_blank" rel="noopener noreferrer" title="Écouter le mix sur SoundCloud">Yanamaste · Intercell ADE 2026</a>
       </div>
-      <button id="radio-more" type="button" aria-label="Afficher le lecteur et le volume" aria-controls="radio-panel" aria-expanded="false">Lecteur</button>
+      <button id="radio-next" type="button" aria-label="Passer au mix suivant" hidden>Suivant</button>
+      <label class="radio-volume" for="radio-volume"><span class="visually-hidden">Volume</span><input id="radio-volume" type="range" min="0" max="100" step="1" value="25"></label>
     </div>
-    <div class="radio-panel" id="radio-panel" hidden>
+    <p id="radio-status" class="visually-hidden" role="status" aria-live="polite">Chargement du lecteur…</p>
+    <div hidden>
       <iframe
-        class="radio-frame"
         id="radio-frame"
         title="Lecteur SoundCloud de CONTREJOUR Radio"
+        tabindex="-1"
         width="100%"
         height="166"
         allow="autoplay"
         src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fintercell%2Fyanamaste-at-intercell-ade-2026&amp;auto_play=false&amp;show_artwork=false&amp;show_user=true&amp;hide_related=true&amp;show_comments=false&amp;show_reposts=false&amp;visual=false&amp;color=%23ef583f">
       </iframe>
-      <div class="radio-tools">
-        <button id="radio-next" type="button" hidden>Mix suivant</button>
-        <label class="radio-volume" for="radio-volume">Volume <input id="radio-volume" type="range" min="0" max="100" step="1" value="25"></label>
-      </div>
-      <p id="radio-status" role="status" aria-live="polite">Chargement du lecteur…</p>
     </div>
   </aside>
   <script src="https://w.soundcloud.com/player/api.js" defer></script>
-  <script src="radio.js" defer></script>
+  <script src="radio.js?v=2" defer></script>
   <script>
     // Les éditions terminées cèdent leur place au prochain événement.
     const events = [...document.querySelectorAll('.event')];

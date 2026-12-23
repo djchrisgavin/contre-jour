@@ -9,14 +9,12 @@
   ];
   const playButton = document.querySelector("#radio-play");
   const titleLink = document.querySelector("#radio-title");
-  const moreButton = document.querySelector("#radio-more");
-  const panel = document.querySelector("#radio-panel");
   const frame = document.querySelector("#radio-frame");
   const volumeControl = document.querySelector("#radio-volume");
   const nextButton = document.querySelector("#radio-next");
   const status = document.querySelector("#radio-status");
 
-  if (!playButton || !titleLink || !moreButton || !panel || !frame ||
+  if (!playButton || !titleLink || !frame ||
       !volumeControl || !nextButton || !status) return;
 
   const pauseKey = "contrejour-radio-paused";
@@ -48,18 +46,12 @@
     }
   }
 
-  function setPanel(open) {
-    panel.hidden = !open;
-    moreButton.setAttribute("aria-expanded", String(open));
-    moreButton.setAttribute("aria-label", open ? "Masquer le lecteur et le volume" : "Afficher le lecteur et le volume");
-  }
-
   function render() {
-    playButton.disabled = false;
-    playButton.textContent = playing ? "Son on" : "Son off";
+    playButton.disabled = !widget;
+    playButton.textContent = playing ? "Pause" : "Son";
     playButton.setAttribute("aria-pressed", String(playing));
     playButton.setAttribute("aria-label", playing ? "Mettre le son en pause" : "Activer le son");
-    if (failed) playButton.setAttribute("aria-label", widget ? "Réessayer la lecture" : "Ouvrir le lecteur SoundCloud");
+    if (failed) playButton.setAttribute("aria-label", widget ? "Réessayer la lecture" : "Lecture intégrée indisponible, écouter le mix avec son lien SoundCloud");
     if (loading && wantsPlayback) playButton.setAttribute("aria-label", "Annuler le démarrage du son");
     volumeControl.disabled = !ready;
     nextButton.hidden = mixes.length < 2;
@@ -80,7 +72,9 @@
     loading = false;
     failed = true;
     playing = false;
-    status.textContent = "Le lecteur est indisponible. Réessayez ou ouvrez le mix sur SoundCloud avec son titre.";
+    status.textContent = widget
+      ? "Le lecteur est indisponible. Réessayez ou ouvrez le mix sur SoundCloud avec son titre."
+      : "Le lecteur intégré est indisponible. Ouvrez le mix sur SoundCloud avec son titre.";
     render();
   }
 
@@ -102,7 +96,7 @@
             pendingPlay = null;
             if (paused) {
               wantsPlayback = false;
-              status.textContent = "Activez le son pour écouter. Le lecteur SoundCloud est aussi accessible via « Lecteur ».";
+              status.textContent = "Activez le son pour écouter. Vous pouvez aussi ouvrir le mix sur SoundCloud avec son titre.";
               render();
             }
           });
@@ -160,19 +154,8 @@
     }
   }
 
-  moreButton.addEventListener("click", () => setPanel(panel.hidden));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !panel.hidden) {
-      setPanel(false);
-      moreButton.focus();
-    }
-  });
-
   playButton.addEventListener("click", () => {
-    if (!widget) {
-      setPanel(true);
-      return;
-    }
+    if (!widget) return;
     if (playing || (pendingPlay && !pendingPlay.cancelled) || (loading && wantsPlayback)) {
       wantsPlayback = false;
       actionVersion += 1;
