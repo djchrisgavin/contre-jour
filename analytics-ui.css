@@ -1,0 +1,88 @@
+/* Compact consent notice: above the programme, clear of the route CTA and radio. */
+.analytics-consent {
+  position: fixed;
+  z-index: 20;
+  top: calc(4rem + env(safe-area-inset-top, 0px));
+  right: .75rem;
+  width: min(26rem, calc(100% - 1.5rem));
+  box-sizing: border-box;
+  padding: .75rem;
+  color: #fff3e1;
+  background: rgba(24, 6, 4, .96);
+  border: 1px solid rgba(255, 224, 193, .38);
+  border-radius: 2px;
+  box-shadow: 0 5px 22px rgba(27, 0, 0, .22);
+  font-family: Arial, Helvetica, sans-serif;
+  text-shadow: none;
+}
+.analytics-consent[hidden] { display: none; }
+.analytics-consent p {
+  margin: 0 0 .5rem;
+  padding: 0;
+  color: inherit;
+  font: 400 .8rem/1.45 Arial, Helvetica, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.analytics-consent-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  align-items: center;
+  gap: .5rem;
+}
+.analytics-consent-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .4rem .65rem;
+  border: 1px solid rgba(255, 224, 193, .65);
+  border-radius: 0;
+  color: #fff3e1;
+  background: transparent;
+  font: 600 .8rem/1 Arial, Helvetica, sans-serif;
+  letter-spacing: .01em;
+  text-transform: none;
+  text-shadow: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.analytics-consent-actions button:hover {
+  background: rgba(255, 224, 193, .13);
+}
+.analytics-consent-info {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 .15rem;
+  color: inherit;
+  font: 400 .75rem/1 Arial, Helvetica, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-transform: none;
+}
+.analytics-consent :focus-visible,
+[data-analytics-settings]:focus-visible {
+  outline: 2px solid #fff3e1;
+  outline-offset: 3px;
+}
+.analytics-consent p:focus { outline: none; }
+[data-analytics-settings] {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+[data-analytics-settings][hidden] { display: none; }
+@media (max-width: 380px) {
+  .analytics-consent { padding: .65rem; }
+  .analytics-consent-actions { gap: .4rem; }
+}
