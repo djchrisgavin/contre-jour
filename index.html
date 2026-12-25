@@ -94,6 +94,13 @@
       filter: brightness(0) drop-shadow(0 0 1px #fff3d4d9) drop-shadow(0 0 12px #fff3d440);
     }
     .hero-subtitle { margin-top: 1.4rem; text-shadow: 0 2px 12px #180503; }
+    .event-countdown {
+      margin-top: .75rem;
+      font: 500 .78rem/1.5 var(--mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .015em;
+      text-shadow: 0 2px 12px #180503;
+    }
     .route-invitation { margin-top: .65rem; }
     .route-trigger {
       display: inline-flex;
@@ -330,6 +337,7 @@
     <section class="hero wrap" aria-labelledby="titre">
       <h1 id="titre"><img class="hero-logo" src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859"></h1>
       <p class="hero-subtitle label">After party · Marseille</p>
+      <p class="event-countdown" id="event-countdown" role="timer" aria-live="off" aria-atomic="true" hidden></p>
       <p class="route-invitation" id="route-invitation" hidden><button class="route-trigger" type="button" data-route-open aria-haspopup="dialog" aria-controls="route-dialog">Venir à l’after ↗</button></p>
       <div class="hero-bottom">
         <a class="next-summary" href="#next"><span class="label">Next event</span><time datetime="2027-01-23T06:00:00+01:00">23 janvier · 06h – midi</time></a>
@@ -441,11 +449,12 @@
         latitude: 43.299125,
         longitude: 5.365081
       };
+      // Ces quatre éditions ont lieu en heure d’hiver à Paris (UTC+01:00).
       const routeEvents = [
-        { date: '2027-01-23', hours: '06h – midi' },
-        { date: '2027-01-31', hours: '05h – midi' },
-        { date: '2027-02-07', hours: '05h – midi' },
-        { date: '2027-02-21', hours: '05h – midi' }
+        { date: '2027-01-23', opensAt: '2027-01-23T06:00:00+01:00', endsAt: '2027-01-23T12:00:00+01:00' },
+        { date: '2027-01-31', opensAt: '2027-01-31T05:00:00+01:00', endsAt: '2027-01-31T12:00:00+01:00' },
+        { date: '2027-02-07', opensAt: '2027-02-07T05:00:00+01:00', endsAt: '2027-02-07T12:00:00+01:00' },
+        { date: '2027-02-21', opensAt: '2027-02-21T05:00:00+01:00', endsAt: '2027-02-21T12:00:00+01:00' }
       ];
       const parisClock = new Intl.DateTimeFormat('fr-FR', {
         timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
@@ -455,6 +464,8 @@
         timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long'
       });
       const invitation = document.getElementById('route-invitation');
+      const countdown = document.getElementById('event-countdown');
+      const eventSections = [...document.querySelectorAll('.event')];
       const dialog = document.getElementById('route-dialog');
       const backdrop = document.getElementById('route-backdrop');
       const eventLabel = document.getElementById('route-event');
@@ -467,6 +478,81 @@
       let returnFocus = null;
       let backgroundState = [];
       let previousOverflow = '';
+      let programmeEventKey = null;
+
+      function countdownState(events, nowMs) {
+        const event = events.find((edition) => nowMs < Date.parse(edition.endsAt));
+        if (!event) return { phase: 'ended', event: null, seconds: 0 };
+        const remainingMs = Date.parse(event.opensAt) - nowMs;
+        if (remainingMs <= 0) return { phase: 'open', event, seconds: 0 };
+        return { phase: 'countdown', event, seconds: Math.max(0, Math.ceil(remainingMs / 1000)) };
+      }
+
+      function formatCountdown(seconds) {
+        const total = Math.max(0, Math.ceil(seconds));
+        const days = Math.floor(total / 86400);
+        const hours = String(Math.floor(total % 86400 / 3600)).padStart(2, '0');
+        const minutes = String(Math.floor(total % 3600 / 60)).padStart(2, '0');
+        const rest = String(total % 60).padStart(2, '0');
+        return `${days}j ${hours}h ${minutes}m ${rest}s`;
+      }
+
+      function refreshCountdown() {
+        const nowMs = Date.now();
+        const state = countdownState(routeEvents, nowMs);
+        const eventKey = state.event ? state.event.date : 'ended';
+        if (eventKey !== programmeEventKey) {
+          refreshProgramme(nowMs);
+          refreshInvitation();
+          programmeEventKey = eventKey;
+        }
+        countdown.hidden = state.phase === 'ended';
+        countdown.textContent = state.phase === 'ended' ? '' : state.phase === 'open'
+          ? 'Portes ouvertes · jusqu’à midi'
+          : `Ouverture dans ${formatCountdown(state.seconds)}`;
+      }
+
+      function refreshProgramme(nowMs) {
+        // Réattribue les ancres à chaque changement d’édition, même sans rechargement.
+        eventSections.forEach((section) => {
+          const date = section.querySelector('time').dateTime.slice(0, 10);
+          const edition = routeEvents.find((event) => event.date === date);
+          section.hidden = nowMs >= Date.parse(edition.endsAt);
+          section.removeAttribute('id');
+          const label = section.querySelector('.event-label');
+          label.hidden = true;
+          label.removeAttribute('id');
+          section.querySelector('.event-rail').removeAttribute('id');
+        });
+        const upcoming = eventSections.filter((section) => !section.hidden);
+        const nextEvent = upcoming[0];
+        const laterEvent = upcoming[1];
+        document.querySelector('.next-summary').hidden = !nextEvent;
+        document.querySelector('.scroll-cue').hidden = !nextEvent;
+        document.querySelector('nav a[href="#next"]').hidden = !nextEvent;
+        document.querySelector('.skip').hidden = !nextEvent;
+        document.getElementById('programme-vide').hidden = !!nextEvent;
+        document.querySelector('nav a[href="#dates"]').hidden = !laterEvent;
+        if (nextEvent) {
+          nextEvent.id = 'next';
+          const label = nextEvent.querySelector('.event-label');
+          label.textContent = 'Next event';
+          label.hidden = false;
+          nextEvent.querySelector('.event-rail').id = 'line-up';
+          const date = nextEvent.querySelector('time');
+          const hours = nextEvent.querySelector('.event-meta span:last-child').textContent;
+          const summary = document.querySelector('.next-summary time');
+          summary.dateTime = date.dateTime;
+          summary.textContent = date.getAttribute('aria-label') + ' · ' + hours;
+          if (!laterEvent) label.id = 'dates';
+        }
+        if (laterEvent) {
+          laterEvent.id = 'dates';
+          const label = laterEvent.querySelector('.event-label');
+          label.textContent = 'Les dates';
+          label.hidden = false;
+        }
+      }
 
       function currentEvent(now = new Date()) {
         const parts = Object.fromEntries(parisClock.formatToParts(now).map(({ type, value }) => [type, value]));
@@ -484,7 +570,7 @@
         invitation.hidden = !event;
         eventLabel.hidden = !event;
         eventLabel.textContent = event
-          ? `${parisDate.format(new Date(event.date + 'T12:00:00Z'))} · ${event.hours}`
+          ? `${parisDate.format(new Date(event.opensAt))} · ${event.opensAt.slice(11, 13)}h – midi`
           : '';
       }
 
@@ -628,56 +714,21 @@
         }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
       });
       refreshInvitation();
+      refreshCountdown();
       updateLinks();
       window.setInterval(refreshInvitation, 60000);
+      window.setInterval(refreshCountdown, 1000);
       document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) refreshInvitation();
+        if (!document.hidden) {
+          refreshInvitation();
+          refreshCountdown();
+        }
       });
-      window.addEventListener('pageshow', refreshInvitation);
+      window.addEventListener('pageshow', () => {
+        refreshInvitation();
+        refreshCountdown();
+      });
     })();
-
-    // Les éditions terminées cèdent leur place au prochain événement.
-    const events = [...document.querySelectorAll('.event')];
-    const now = Date.now();
-    events.forEach((event) => {
-      const date = event.querySelector('time').dateTime.slice(0, 10);
-      event.hidden = now >= Date.parse(date + 'T12:00:00+01:00');
-      event.removeAttribute('id');
-      event.querySelector('.event-label').hidden = true;
-      event.querySelector('.event-rail').removeAttribute('id');
-    });
-
-    const upcoming = events.filter((event) => !event.hidden);
-    const nextEvent = upcoming[0];
-    const laterEvent = upcoming[1];
-    if (nextEvent) {
-      nextEvent.id = 'next';
-      const label = nextEvent.querySelector('.event-label');
-      label.textContent = 'Next event';
-      label.hidden = false;
-      nextEvent.querySelector('.event-rail').id = 'line-up';
-      const date = nextEvent.querySelector('time');
-      const hours = nextEvent.querySelector('.event-meta span:last-child').textContent;
-      const summary = document.querySelector('.next-summary time');
-      summary.dateTime = date.dateTime;
-      summary.textContent = date.getAttribute('aria-label') + ' · ' + hours;
-      // Conserve l’accès direct à #dates pendant la dernière édition.
-      if (!laterEvent) label.id = 'dates';
-    } else {
-      document.querySelector('.next-summary').hidden = true;
-      document.querySelector('.scroll-cue').hidden = true;
-      document.querySelector('nav a[href="#next"]').hidden = true;
-      document.querySelector('.skip').hidden = true;
-      document.querySelector('#programme-vide').hidden = false;
-    }
-
-    if (laterEvent) {
-      laterEvent.id = 'dates';
-      const label = laterEvent.querySelector('.event-label');
-      label.textContent = 'Les dates';
-      label.hidden = false;
-    }
-    document.querySelector('nav a[href="#dates"]').hidden = !laterEvent;
   </script>
 </body>
 </html>
