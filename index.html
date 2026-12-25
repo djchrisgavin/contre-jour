@@ -327,6 +327,8 @@
     .event-label { width: fit-content; max-width: 100%; align-self: flex-start; margin-bottom: 2rem; padding: .15rem .4rem; color: var(--black); background: transparent; }
     .event-night { width: fit-content; max-width: 100%; align-self: center; margin: 1.5rem auto 0; padding: .2rem .45rem; color: var(--black); background: transparent; text-align: center; font: 650 .75rem/1.5 var(--mono); }
     .event time { display: flex; align-items: baseline; justify-content: center; gap: clamp(1rem, 3vw, 3rem); text-transform: uppercase; }
+    .month-stack { display: inline-flex; flex-direction: column; align-items: center; gap: .6rem; min-width: 0; max-width: 100%; }
+    .month-stack .event-night { align-self: auto; margin: 0; text-transform: none; }
     .day {
       color: var(--black);
       font: 950 clamp(11rem, 32vw, 31rem)/.78 var(--display);
@@ -410,6 +412,7 @@
       .hero-logo { filter: brightness(0) drop-shadow(0 0 1px #fff3d4e6) drop-shadow(0 0 7px #fff3d473); }
       .event { min-height: 86svh; padding-block: 6rem 3rem; }
       .event time { flex-direction: column; align-items: center; gap: 1rem; }
+      .month-stack { gap: .4rem; }
       .day { font-size: clamp(10rem, 53vw, 24rem); }
       .month { font-size: clamp(2rem, 10.5vw, 4.2rem); }
       .event-rail { grid-template-columns: 1fr auto; gap: 1rem; margin-top: 2.5rem; padding: 1.2rem; }
@@ -420,7 +423,7 @@
       #next time { gap: .75rem; }
       #next .day { font-size: clamp(7.5rem, 38vw, 11rem); }
       #next .month { font-size: clamp(1.75rem, 8vw, 3rem); }
-      #next .event-night { margin-top: .75rem; font-size: .7rem; }
+      #next .event-night { margin-top: 0; font-size: .7rem; }
       #next .event-access { margin-top: 1rem; }
       #next .event-route-trigger { min-height: 64px; padding-block: .6rem; }
       #next .event-countdown { margin-top: .5rem; }
@@ -504,8 +507,7 @@
     <p class="empty-state wrap label" id="programme-vide" hidden>Nouvelles dates à venir</p>
     <section class="event wrap" id="next" aria-labelledby="janvier23">
       <p class="event-label label">Next event</p>
-      <h2 id="janvier23"><time datetime="2027-01-23" aria-label="23 janvier"><span class="day">23</span><span class="month">Janvier</span></time></h2>
-      <p class="event-night">Nuit du vendredi au samedi</p>
+      <h2 id="janvier23" aria-describedby="nuit-janvier23"><time datetime="2027-01-23" aria-label="23 janvier"><span class="day">23</span><span class="month-stack"><span class="month">Janvier</span><span class="event-night" id="nuit-janvier23">Nuit du vendredi au samedi</span></span></time></h2>
       <div class="event-access" id="event-access">
         <button class="event-route-trigger" type="button" data-route-open aria-haspopup="dialog" aria-controls="route-dialog">S’y rendre <span aria-hidden="true">↗</span></button>
         <p class="event-countdown" id="event-countdown" role="timer" aria-live="off" aria-atomic="true" hidden><span class="countdown-label" id="countdown-label">Ouverture dans :</span><span class="countdown-value" id="countdown-value"></span></p>
@@ -518,8 +520,7 @@
     </section>
     <section class="event wrap" id="dates" aria-labelledby="janvier31">
       <p class="event-label label">Les dates</p>
-      <h2 id="janvier31"><time datetime="2027-01-31" aria-label="31 janvier"><span class="day">31</span><span class="month">Janvier</span></time></h2>
-      <p class="event-night">Nuit du samedi au dimanche</p>
+      <h2 id="janvier31" aria-describedby="nuit-janvier31"><time datetime="2027-01-31" aria-label="31 janvier"><span class="day">31</span><span class="month-stack"><span class="month">Janvier</span><span class="event-night" id="nuit-janvier31">Nuit du samedi au dimanche</span></span></time></h2>
       <div class="event-rail">
         <p class="event-meta"><span class="label">Dimanche · Marseille</span><span>05h – midi</span></p>
         <p class="line-up">Line-up à venir</p>
@@ -528,8 +529,7 @@
     </section>
     <section class="event wrap" aria-labelledby="fevrier7">
       <p class="event-label label" hidden></p>
-      <h2 id="fevrier7"><time datetime="2027-02-07" aria-label="7 février"><span class="day">07</span><span class="month">Février</span></time></h2>
-      <p class="event-night">Nuit du samedi au dimanche</p>
+      <h2 id="fevrier7" aria-describedby="nuit-fevrier7"><time datetime="2027-02-07" aria-label="7 février"><span class="day">07</span><span class="month-stack"><span class="month">Février</span><span class="event-night" id="nuit-fevrier7">Nuit du samedi au dimanche</span></span></time></h2>
       <div class="event-rail">
         <p class="event-meta"><span class="label">Dimanche · Marseille</span><span>05h – midi</span></p>
         <p class="line-up">Line-up à venir</p>
@@ -538,8 +538,7 @@
     </section>
     <section class="event wrap" aria-labelledby="fevrier21">
       <p class="event-label label" hidden></p>
-      <h2 id="fevrier21"><time datetime="2027-02-21" aria-label="21 février"><span class="day">21</span><span class="month">Février</span></time></h2>
-      <p class="event-night">Nuit du samedi au dimanche</p>
+      <h2 id="fevrier21" aria-describedby="nuit-fevrier21"><time datetime="2027-02-21" aria-label="21 février"><span class="day">21</span><span class="month-stack"><span class="month">Février</span><span class="event-night" id="nuit-fevrier21">Nuit du samedi au dimanche</span></span></time></h2>
       <div class="event-rail">
         <p class="event-meta"><span class="label">Dimanche · Marseille</span><span>05h – midi</span></p>
         <p class="line-up">Line-up à venir</p>
