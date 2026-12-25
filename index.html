@@ -40,7 +40,7 @@
       transform: translateY(-180%);
     }
     .skip:focus { transform: none; }
-    .empty-state { width: fit-content; max-width: calc(100% - 2rem); margin-block: 3rem; padding: .7rem 1rem; color: var(--black); background: #fff3dfe6; }
+    .empty-state { width: fit-content; max-width: calc(100% - 2rem); margin-block: 3rem; padding: .7rem 1rem; color: var(--black); background: transparent; }
     .light-scene {
       position: fixed;
       z-index: -2;
@@ -93,7 +93,7 @@
       height: auto;
       filter: brightness(0) drop-shadow(0 0 1px #fff3d4d9) drop-shadow(0 0 12px #fff3d440);
     }
-    .hero-subtitle { width: fit-content; max-width: 100%; margin-top: 1.4rem; padding: .2rem .45rem; color: var(--black); background: #fff3dfe6; }
+    .hero-subtitle { width: fit-content; max-width: 100%; margin-top: 1.4rem; padding: .2rem .45rem; color: var(--black); background: transparent; }
     .event-access {
       width: min(100%, 38rem);
       margin: 2.5rem auto 0;
@@ -106,7 +106,7 @@
       margin-top: 1rem;
       padding: .25rem .6rem;
       color: var(--black);
-      background: #fff3dfe6;
+      background: transparent;
       font: 600 .875rem/1.6 var(--mono);
       font-variant-numeric: tabular-nums;
       letter-spacing: .015em;
@@ -139,9 +139,10 @@
       min-height: 88px;
       padding: .8rem .75rem;
       border: 0;
-      border-radius: 999px;
+      border-bottom: 1px solid #0c080780;
+      border-radius: 0;
       color: var(--black);
-      background: #fff3dfe6;
+      background: transparent;
       font: 950 clamp(2rem, 6vw, 4rem)/1.1 var(--display);
       letter-spacing: -.055em;
       text-transform: uppercase;
@@ -149,7 +150,7 @@
       cursor: pointer;
     }
     .event-route-trigger span { font-family: system-ui, sans-serif; font-weight: 400; }
-    .event-route-trigger:hover { color: var(--black); background: var(--paper); }
+    .event-route-trigger:hover { color: var(--black); background: transparent; border-bottom-color: var(--black); }
     .event-route-trigger:focus-visible { outline-color: var(--black); box-shadow: 0 0 0 7px #fff3df80; }
     .route-dialog {
       position: fixed;
@@ -162,6 +163,7 @@
       margin: 0;
       padding: 0;
       overflow-y: auto;
+      overflow-x: hidden;
       overscroll-behavior: contain;
       border: 0;
       color: var(--paper);
@@ -206,18 +208,18 @@
     .route-destination { position: relative; }
     .route-main-logo { display: block; width: min(100%, 58rem); height: auto; margin: clamp(1.5rem, 5vh, 3rem) auto 1.5rem; filter: brightness(0) drop-shadow(0 0 1px #fff3d4d9) drop-shadow(0 0 12px #fff3d440); }
     .route-address { margin-top: .35rem; font-size: .85rem; line-height: 1.55; font-style: normal; }
-    .route-address-copy { display: inline-block; max-width: 100%; padding: .3rem .6rem; color: var(--black); background: #fff3dfe6; font-weight: 600; }
+    .route-address-copy { display: inline-block; max-width: 100%; padding: .3rem .6rem; color: var(--black); background: transparent; font-weight: 600; }
     .route-address strong { display: block; margin-bottom: .6rem; color: var(--black); font: 950 clamp(1.2rem, 3vw, 2rem)/1.1 var(--display); letter-spacing: -.035em; -webkit-text-stroke: .3px #fff0d666; text-shadow: 0 0 22px #fff0c04d; }
     .route-venue-logo-frame { position: relative; display: block; width: clamp(7.5rem, 15vw, 11rem); aspect-ratio: 559 / 170; margin-inline: auto; overflow: hidden; }
     .route-venue-logo { position: absolute; display: block; width: 120.75134%; max-width: none; height: auto; left: -10.37567%; top: -198.23529%; filter: invert(1); }
     .route-address .route-street { display: inline-block; }
-    .route-event { width: fit-content; max-width: 100%; margin: .65rem auto 0; padding: .2rem .45rem; color: var(--black); background: #fff3dfe6; font: 650 .75rem/1.5 var(--mono); letter-spacing: .03em; }
+    .route-event { width: fit-content; max-width: 100%; margin: .65rem auto 0; padding: .2rem .45rem; color: var(--black); background: transparent; font: 650 .75rem/1.5 var(--mono); letter-spacing: .03em; }
     .route-ticket-block { margin-top: 1rem; text-align: center; }
-    .route-ticket-prompt { width: fit-content; max-width: 100%; margin: 0 auto .4rem; padding: .15rem .4rem; color: var(--black); background: #fff3dfe6; font-size: .75rem; font-weight: 600; }
-    .route-ticket { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 48px; padding: .7rem 1.25rem; border: 1px solid #fff3df80; border-radius: 999px; background: var(--paper); color: var(--black); font: 700 .8rem/1.4 var(--mono); text-decoration: none; text-shadow: none; }
-    .route-ticket:hover { background: #fffdf6; box-shadow: 0 0 25px #fff3df66; }
+    .route-ticket-prompt { width: fit-content; max-width: 100%; margin: 0 auto .4rem; padding: .15rem .4rem; color: var(--black); background: transparent; font-size: .75rem; font-weight: 600; }
+    .route-ticket { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 48px; padding: .7rem 1.25rem; border: 1px solid #fff3df66; border-radius: 999px; background: #0c0807df; color: var(--paper); font: 700 .8rem/1.4 var(--mono); text-decoration: none; text-shadow: none; }
+    .route-ticket:hover { background: #2b0805; border-color: var(--paper); }
     .route-transport { margin-top: 2rem; }
-    .route-kicker { width: fit-content; max-width: 100%; margin-inline: auto; padding: .15rem .4rem; color: var(--black); background: #fff3dfe6; font: 650 .7rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .route-kicker { width: fit-content; max-width: 100%; margin-inline: auto; padding: .15rem .4rem; color: var(--black); background: transparent; font: 650 .7rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
     .route-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, 1.5rem); max-width: 56rem; margin: 1.2rem auto 0; }
     .route-option {
       display: flex;
@@ -233,7 +235,7 @@
       text-decoration: none;
       text-shadow: none;
     }
-    .route-option > span:last-child { max-width: 100%; padding: .2rem .35rem; background: #fff3dfe6; }
+    .route-option > span:last-child { max-width: 100%; padding: .2rem .35rem; background: transparent; }
     .route-mode-disc {
       display: grid;
       place-items: center;
@@ -249,7 +251,7 @@
     .route-icon { width: 48%; height: 48%; stroke-width: 1.35; }
     .route-option:hover .route-mode-disc, .route-option:focus-visible .route-mode-disc { transform: translateY(-5px); background: #2b0805; box-shadow: 0 0 2rem #fff3df40; }
     .route-option small { display: block; margin-top: .25rem; font: 500 .65rem/1.4 var(--mono); }
-    .route-note { width: fit-content; max-width: min(100%, 35rem); margin: 1.2rem auto 0; padding: .25rem .5rem; color: var(--black); background: #fff3dfe6; font-size: .7rem; font-weight: 500; line-height: 1.6; }
+    .route-note { width: fit-content; max-width: min(100%, 35rem); margin: 1.2rem auto 0; padding: .25rem .5rem; color: var(--black); background: transparent; font-size: .7rem; font-weight: 500; line-height: 1.6; }
     .route-start { max-width: 30rem; margin: 1.5rem auto 0; }
     .route-action {
       min-height: 44px;
@@ -266,7 +268,7 @@
     #route-locate { display: inline-flex; align-items: center; gap: .55rem; }
     .route-locate-icon { width: 1.1rem; height: 1.1rem; }
     .route-custom { margin-top: .25rem; }
-    .route-custom summary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .5rem .75rem; color: var(--black); background: #fff3dfe6; font: 600 .75rem/1.4 var(--mono); cursor: pointer; list-style: none; }
+    .route-custom summary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .5rem .75rem; color: var(--paper); background: transparent; font: 600 .75rem/1.4 var(--mono); text-decoration: underline; text-underline-offset: .3em; cursor: pointer; list-style: none; }
     .route-custom summary::-webkit-details-marker { display: none; }
     .route-custom summary::after { content: "+"; font-size: 1rem; }
     .route-custom[open] summary::after { content: "−"; }
@@ -276,9 +278,9 @@
     .route-origin { width: 100%; min-height: 44px; padding: .7rem .75rem; border: 0; border-bottom: 1px solid #fff3df80; border-radius: 0; background: #fff3df0d; color: inherit; font: inherit; }
     #route-clear { margin-top: .5rem; border: 0; padding-inline: 0; background: transparent; text-decoration: underline; text-underline-offset: .25em; }
     .route-status { margin-top: .5rem; font-size: .75rem; line-height: 1.5; }
-    .route-status:not(:empty) { padding: .3rem .5rem; color: var(--black); background: #fff3dfe6; }
+    .route-status:not(:empty) { padding: .3rem .5rem; color: var(--paper); background: transparent; }
     .route-status:empty { margin: 0; }
-    .route-privacy { width: fit-content; max-width: min(100%, 38rem); margin: 1rem auto 0; padding: .3rem .5rem; color: var(--black); background: #fff3dfe6; font-size: .7rem; line-height: 1.6; }
+    .route-privacy { width: fit-content; max-width: min(100%, 38rem); margin: 1rem auto 0; padding: .3rem .5rem; color: var(--paper); background: transparent; font-size: .7rem; line-height: 1.6; }
     .site-footer .footer-inner { flex-wrap: wrap; }
     @media (max-width: 46rem) {
       .route-dialog-heading { padding-block: .5rem; }
@@ -311,7 +313,7 @@
     .next-night { display: block; margin-top: .35rem; font: 500 .7rem/1.4 var(--mono); }
     .hero-bottom a { padding: .5rem .65rem; color: var(--paper); background: #140504ed; text-decoration: none; }
     .hero-bottom .next-summary { padding: 0; color: var(--black); background: transparent; }
-    .next-summary > .label, .next-summary > time, .next-summary > .next-night { display: table; max-width: 100%; padding: .15rem .3rem; background: #fff3dfe6; }
+    .next-summary > .label, .next-summary > time, .next-summary > .next-night { display: table; max-width: 100%; padding: .15rem .3rem; background: transparent; }
     .scroll-cue { font: 500 .875rem/1.4 var(--mono); text-transform: uppercase; text-underline-offset: .3em; }
     .event {
       position: relative;
@@ -322,8 +324,8 @@
       justify-content: center;
       padding-block: 7rem 5rem;
     }
-    .event-label { width: fit-content; max-width: 100%; align-self: flex-start; margin-bottom: 2rem; padding: .15rem .4rem; color: var(--black); background: #fff3dfe6; }
-    .event-night { width: fit-content; max-width: 100%; align-self: center; margin: 1.5rem auto 0; padding: .2rem .45rem; color: var(--black); background: #fff3dfe6; text-align: center; font: 650 .75rem/1.5 var(--mono); }
+    .event-label { width: fit-content; max-width: 100%; align-self: flex-start; margin-bottom: 2rem; padding: .15rem .4rem; color: var(--black); background: transparent; }
+    .event-night { width: fit-content; max-width: 100%; align-self: center; margin: 1.5rem auto 0; padding: .2rem .45rem; color: var(--black); background: transparent; text-align: center; font: 650 .75rem/1.5 var(--mono); }
     .event time { display: flex; align-items: baseline; justify-content: center; gap: clamp(1rem, 3vw, 3rem); text-transform: uppercase; }
     .day {
       color: var(--black);
@@ -362,6 +364,36 @@
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .footer-logo { display: block; width: 12rem; height: auto; }
     .footer-inner > a, .footer-inner > .route-trigger, .footer-inner > .label { padding: .5rem .7rem; color: var(--paper); background: #140504ed; text-shadow: none; }
+    .route-arrival, .route-transport, .route-extra,
+    .event-access, .event-night, .event-label, .hero-subtitle,
+    .next-summary, .empty-state { position: relative; isolation: isolate; }
+    .route-arrival, .route-extra { display: flow-root; }
+    .route-arrival::before, .route-transport::before,
+    .event-access::before, .event-night::before, .hero-subtitle::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -.5rem -.75rem;
+      pointer-events: none;
+      background: radial-gradient(ellipse farthest-corner at 50% 60%, #fff3dfcf 0%, #fff3dfb3 65%, #fff3df66 85%, transparent 100%);
+      filter: blur(12px);
+    }
+    .route-arrival::before { inset: -.5rem -.75rem -1rem; }
+    .route-transport::before { inset: -.5rem -.75rem; }
+    .event-access::before { inset-inline: 0; }
+    .route-extra::before, .event-label::before,
+    .next-summary::before, .empty-state::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -.5rem -.75rem;
+      pointer-events: none;
+      background: radial-gradient(ellipse farthest-corner at center, #140504ed 0%, #140504cc 60%, #14050466 85%, transparent 100%);
+      filter: blur(12px);
+    }
+    .event-label::before { inset: -.2rem -.35rem; filter: blur(6px); }
+    .event-label, .empty-state, .hero-bottom .next-summary { color: var(--paper); }
+    .route-extra { margin-inline: auto; max-width: 42rem; color: var(--paper); }
     @media (max-width: 46rem) {
       html { scroll-padding-top: 4rem; }
       .wrap { width: calc(100% - 2rem); }
@@ -529,6 +561,7 @@
       <button class="route-close" type="button" id="route-close" aria-label="Fermer l’itinéraire">×</button>
     </div>
     <div class="route-experience">
+      <div class="route-arrival">
       <div class="route-destination">
         <h2 class="visually-hidden" id="route-title" tabindex="-1">CONTREJOUR · Itinéraire vers Absolem</h2>
         <img class="route-main-logo" src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859">
@@ -538,6 +571,7 @@
       <div class="route-ticket-block" id="route-ticket-block">
         <p class="route-ticket-prompt">Pas encore ta place ?</p>
         <a class="route-ticket" id="route-ticket" href="https://shotgun.live/fr/events/contre-jour-after-techno" target="_blank" rel="noopener noreferrer">Prendre ma place <span aria-hidden="true">↗</span></a>
+      </div>
       </div>
       <div class="route-transport">
         <p class="route-kicker">Comment tu viens ?</p>
@@ -550,6 +584,7 @@
     </div>
         <p class="route-note">Trottinette : parcours vélo, à adapter aux règles locales. Uber : départ à confirmer.</p>
       </div>
+      <div class="route-extra">
       <div class="route-start">
         <button class="route-action" id="route-locate" type="button"><svg class="route-locate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Depuis ma position</button>
         <details class="route-custom" id="route-custom">
@@ -563,6 +598,7 @@
         <p class="route-status" id="route-status" role="status" aria-live="polite"></p>
       </div>
       <p class="route-privacy" id="route-privacy">Localisation facultative, sans enregistrement. Ta position n’est transmise à Google Maps qu’au clic sur un trajet. Uber confirme le départ dans son application.</p>
+      </div>
     </div>
   </dialog>
 
