@@ -101,10 +101,11 @@
     }
     .event-countdown {
       margin-top: 1rem;
+      color: var(--black);
       font: 600 .875rem/1.6 var(--mono);
       font-variant-numeric: tabular-nums;
       letter-spacing: .015em;
-      text-shadow: 0 2px 12px #180503;
+      text-shadow: 0 0 12px #fff3df99;
     }
     .countdown-label { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
     .countdown-value { font-size: clamp(1.2rem, 4vw, 1.75rem); }
@@ -232,8 +233,11 @@
     .site-footer .footer-inner { flex-wrap: wrap; }
     @media (max-width: 46rem) {
       .route-dialog { width: calc(100% - 1rem); max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); }
-      .route-layout { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+      .route-dialog h2 { font-size: clamp(1.5rem, 7.5vw, 2.5rem); }
+      .route-event { font-size: .72rem; }
+      .route-layout { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1rem; }
       .route-address { margin-bottom: 1rem; }
+      .route-status { min-height: 0; }
       .route-option { padding: .65rem; gap: .5rem; min-height: 72px; font-size: .85rem; }
       .route-icon { width: 1.5rem; height: 1.5rem; }
       .route-privacy { margin-top: 1rem; }
@@ -454,9 +458,9 @@
     <input class="route-origin" id="route-origin" type="text" autocomplete="off" maxlength="200" placeholder="Adresse, lieu ou station">
     <div class="route-actions">
       <button class="route-action" id="route-locate" type="button"><svg class="route-locate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Me localiser</button>
-      <button class="route-action" id="route-clear" type="button">Effacer le départ</button>
+      <button class="route-action" id="route-clear" type="button" hidden>Effacer le départ</button>
     </div>
-    <p class="route-status" id="route-status" role="status" aria-live="polite">Tu peux aussi choisir ton départ directement dans l’application.</p>
+    <p class="route-status" id="route-status" role="status" aria-live="polite">Choisis un transport ou indique ton départ.</p>
     </div>
     <div class="route-transport">
     <p class="route-kicker">Comment tu viens ?</p>
@@ -467,7 +471,7 @@
       <a class="route-option" data-route-mode="bicycling" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=bicycling" target="_blank" rel="noopener noreferrer"><svg class="route-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="26" r="3"/><circle cx="26" cy="26" r="3"/><path d="M7 26h12l7-9-3-12h-5m7 12H15"/></svg><span>Trottinette<small>Parcours vélo ↗</small></span></a>
       <a class="route-option" id="route-uber" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Bnickname%5D=ABSOLEM&amp;dropoff%5Bformatted_address%5D=40%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;dropoff%5Blatitude%5D=43.299125&amp;dropoff%5Blongitude%5D=5.365081" target="_blank" rel="noopener noreferrer"><svg class="route-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17 3-9h16l3 9v9h-4v-3H9v3H5v-9Zm0 0h22M3 14h3m20 0h3M9 20h3m8 0h3"/></svg><span>Uber<small>Ouvrir l’application ↗</small></span></a>
     </div>
-    <p class="route-note">Trottinette : parcours vélo, à adapter aux règles locales. Le départ saisi est utilisé pour Google Maps ; dans Uber, vérifie le point de prise en charge.</p>
+    <p class="route-note">Trottinette : parcours vélo, à adapter aux règles locales. Dans Uber, vérifie le point de départ.</p>
     </div>
     </div>
     <p class="route-privacy" id="route-privacy">Aucune localisation au chargement, aucun enregistrement ici. Ta position reste en mémoire sur cette page et n’est transmise à Google Maps qu’à l’ouverture d’un trajet. Uber te fait confirmer le départ dans son application.</p>
@@ -515,7 +519,7 @@
         { date: '2027-02-21', opensAt: '2027-02-21T05:00:00+01:00', endsAt: '2027-02-21T12:00:00+01:00' }
       ];
       const parisDate = new Intl.DateTimeFormat('fr-FR', {
-        timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long'
+        timeZone: 'Europe/Paris', day: 'numeric', month: 'long'
       });
       const eventAccess = document.getElementById('event-access');
       const countdown = document.getElementById('event-countdown');
@@ -623,6 +627,7 @@
 
       function updateLinks() {
         const origin = coordinates ? `${coordinates.latitude},${coordinates.longitude}` : originInput.value.trim();
+        document.getElementById('route-clear').hidden = !origin;
         dialog.querySelectorAll('[data-route-mode]').forEach((link) => {
           const url = new URL('https://www.google.com/maps/dir/');
           url.searchParams.set('api', '1');
