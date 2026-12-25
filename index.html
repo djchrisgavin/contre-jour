@@ -278,6 +278,7 @@
     .route-custom summary::after { content: "+"; font-size: 1rem; }
     .route-custom[open] summary::after { content: "−"; }
     .route-custom-fields { padding: .75rem; text-align: left; background: #fff8ed8c; }
+    .route-custom:not([open]) .route-custom-fields { display: none; }
     .route-origin-label { display: block; margin-bottom: .5rem; font-size: .75rem; }
     .route-origin { width: 100%; min-height: 44px; padding: .7rem .75rem; border: 0; border-bottom: 1px solid #632a1966; border-radius: 0; background: #fffaf0b3; color: inherit; font: inherit; }
     #route-clear { margin-top: .5rem; border: 0; padding-inline: 0; background: transparent; text-decoration: underline; text-underline-offset: .25em; }
@@ -778,7 +779,11 @@
         if (event.key === 'Escape') { event.preventDefault(); closeRoutes(); return; }
         if (event.key !== 'Tab') return;
         const controls = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), summary')]
-          .filter((element) => !element.closest('[hidden]') && element.getClientRects().length > 0);
+          .filter((element) => {
+            const collapsed = element.closest('details:not([open])');
+            return !element.closest('[hidden]') && (!collapsed || element === collapsed.querySelector('summary'))
+              && element.getClientRects().length > 0;
+          });
         if (!controls.length) return;
         const first = controls[0];
         const last = controls[controls.length - 1];
