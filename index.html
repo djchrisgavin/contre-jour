@@ -94,6 +94,95 @@
       filter: brightness(0) drop-shadow(0 0 1px #fff3d4d9) drop-shadow(0 0 12px #fff3d440);
     }
     .hero-subtitle { margin-top: 1.4rem; text-shadow: 0 2px 12px #180503; }
+    .route-invitation { margin-top: .65rem; }
+    .route-trigger {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .5rem 0;
+      border: 0;
+      border-radius: 0;
+      color: var(--paper);
+      background: transparent;
+      font: 600 .8rem/1.4 var(--mono);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: .3em;
+      text-shadow: 0 2px 12px #180503;
+    }
+    .route-trigger:hover { color: #ffb79b; }
+    .route-dialog {
+      width: min(36rem, calc(100% - 2rem));
+      max-height: calc(100vh - 2rem);
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid #fff3df40;
+      border-radius: 0;
+      color: var(--paper);
+      background: #100b0a;
+      box-shadow: 0 1.5rem 6rem #0009;
+    }
+    .route-dialog:not([open]) { display: none; }
+    .route-dialog::backdrop { background: #080302c9; }
+    .route-dialog.is-fallback {
+      position: fixed;
+      z-index: 31;
+      inset: 50% auto auto 50%;
+      margin: 0;
+      transform: translate(-50%, -50%);
+    }
+    .route-backdrop { position: fixed; z-index: 30; inset: 0; background: #080302c9; }
+    .route-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+    .route-dialog h2 { font-size: clamp(1.4rem, 5vw, 1.8rem); line-height: 1.2; }
+    .route-close, .route-action {
+      min-height: 44px;
+      min-width: 44px;
+      padding: .6rem .75rem;
+      border: 1px solid #fff3df50;
+      border-radius: 0;
+      background: transparent;
+      color: inherit;
+      font: 500 .85rem/1.4 var(--mono);
+      cursor: pointer;
+    }
+    .route-close { flex-shrink: 0; margin-top: -.5rem; font-size: 1.1rem; }
+    .route-close:hover, .route-action:hover { background: #fff3df14; }
+    .route-event { margin-top: .75rem; color: #ffb79b; font-size: .9rem; }
+    .route-address { margin-block: 1rem 1.5rem; font-style: normal; }
+    .route-address strong { display: block; }
+    .route-origin-label { display: block; margin-bottom: .5rem; font-size: .9rem; }
+    .route-origin {
+      width: 100%;
+      min-height: 44px;
+      padding: .7rem .75rem;
+      border: 1px solid #fff3df70;
+      border-radius: 0;
+      background: #fff3df08;
+      color: inherit;
+      font: inherit;
+    }
+    .route-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+    .route-action:disabled { cursor: progress; opacity: .6; }
+    .route-status { min-height: 2.8em; margin-top: .8rem; color: #d3c4b8; font-size: .85rem; }
+    .route-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-block: 1rem; }
+    .route-option {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: .2rem;
+      min-height: 56px;
+      padding: .8rem;
+      border: 1px solid #fff3df40;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .route-option:hover { border-color: #ffb79b; background: #fff3df0b; }
+    .route-option small { color: #d3c4b8; font-size: .75rem; font-weight: 400; }
+    .route-option:last-child { grid-column: 1 / -1; }
+    .route-privacy { color: #b6a99f; font-size: .75rem; line-height: 1.5; }
+    .site-footer .footer-inner { flex-wrap: wrap; }
+    @media (max-width: 23rem) { .route-options { grid-template-columns: 1fr; } }
     .hero-bottom {
       position: absolute;
       bottom: 4.5rem;
@@ -241,6 +330,7 @@
     <section class="hero wrap" aria-labelledby="titre">
       <h1 id="titre"><img class="hero-logo" src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859"></h1>
       <p class="hero-subtitle label">After party · Marseille</p>
+      <p class="route-invitation" id="route-invitation" hidden><button class="route-trigger" type="button" data-route-open aria-haspopup="dialog" aria-controls="route-dialog">Venir à l’after ↗</button></p>
       <div class="hero-bottom">
         <a class="next-summary" href="#next"><span class="label">Next event</span><time datetime="2027-01-23T06:00:00+01:00">23 janvier · 06h – midi</time></a>
         <a class="scroll-cue" href="#next">Défiler</a>
@@ -287,9 +377,35 @@
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a href="#accueil" aria-label="CONTREJOUR, accueil"><img class="footer-logo" src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859"></a>
+      <button class="route-trigger" type="button" data-route-open aria-haspopup="dialog" aria-controls="route-dialog">Itinéraire</button>
       <span class="label">Marseille</span>
     </div>
   </footer>
+
+  <div class="route-backdrop" id="route-backdrop" hidden></div>
+  <dialog class="route-dialog" id="route-dialog" role="dialog" aria-modal="true" aria-labelledby="route-title" aria-describedby="route-address route-privacy">
+    <div class="route-dialog-heading">
+      <h2 id="route-title" tabindex="-1">Venir à l’after</h2>
+      <button class="route-close" type="button" id="route-close" aria-label="Fermer l’itinéraire">×</button>
+    </div>
+    <p class="route-event" id="route-event" hidden></p>
+    <address class="route-address" id="route-address"><strong>ABSOLEM</strong>Voûtes de la Major<br>40 boulevard Jacques Saadé<br>13002 Marseille</address>
+    <label class="route-origin-label" for="route-origin">Ton départ pour Google Maps <span>(facultatif)</span></label>
+    <input class="route-origin" id="route-origin" type="text" autocomplete="off" maxlength="200" placeholder="Adresse, lieu ou station">
+    <div class="route-actions">
+      <button class="route-action" id="route-locate" type="button">Me localiser</button>
+      <button class="route-action" id="route-clear" type="button">Effacer le départ</button>
+    </div>
+    <p class="route-status" id="route-status" role="status" aria-live="polite">Tu peux aussi choisir ton départ directement dans l’application.</p>
+    <div class="route-options" aria-label="Choisir un moyen de transport">
+      <a class="route-option" data-route-mode="walking" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">À pied <small>Google Maps ↗</small></a>
+      <a class="route-option" data-route-mode="transit" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">Transports <small>Google Maps ↗</small></a>
+      <a class="route-option" data-route-mode="bicycling" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=bicycling" target="_blank" rel="noopener noreferrer">Vélo <small>Google Maps ↗</small></a>
+      <a class="route-option" data-route-mode="bicycling" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=bicycling" target="_blank" rel="noopener noreferrer">Trottinette <small>Parcours vélo, à adapter aux règles locales · Google Maps ↗</small></a>
+      <a class="route-option" id="route-uber" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Bnickname%5D=ABSOLEM&amp;dropoff%5Bformatted_address%5D=40%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;dropoff%5Blatitude%5D=43.299125&amp;dropoff%5Blongitude%5D=5.365081" target="_blank" rel="noopener noreferrer">Uber <small>Départ à vérifier dans Uber ↗</small></a>
+    </div>
+    <p class="route-privacy" id="route-privacy">Aucune localisation au chargement, aucun enregistrement ici. Ta position reste en mémoire sur cette page et n’est transmise à Google Maps qu’à l’ouverture d’un trajet. Uber te fait confirmer le départ dans son application.</p>
+  </dialog>
 
 
   <aside class="radio" aria-label="CONTREJOUR Radio">
@@ -318,6 +434,208 @@
   <script src="https://w.soundcloud.com/player/api.js" defer></script>
   <script src="radio.js?v=2" defer></script>
   <script>
+    (() => {
+      const destination = {
+        name: 'ABSOLEM',
+        address: 'ABSOLEM, Voûtes de la Major, 40 boulevard Jacques Saadé, 13002 Marseille',
+        latitude: 43.299125,
+        longitude: 5.365081
+      };
+      const routeEvents = [
+        { date: '2027-01-23', hours: '06h – midi' },
+        { date: '2027-01-31', hours: '05h – midi' },
+        { date: '2027-02-07', hours: '05h – midi' },
+        { date: '2027-02-21', hours: '05h – midi' }
+      ];
+      const parisClock = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      });
+      const parisDate = new Intl.DateTimeFormat('fr-FR', {
+        timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long'
+      });
+      const invitation = document.getElementById('route-invitation');
+      const dialog = document.getElementById('route-dialog');
+      const backdrop = document.getElementById('route-backdrop');
+      const eventLabel = document.getElementById('route-event');
+      const originInput = document.getElementById('route-origin');
+      const locateButton = document.getElementById('route-locate');
+      const status = document.getElementById('route-status');
+      const nativeDialog = typeof dialog.showModal === 'function';
+      let coordinates = null;
+      let requestNumber = 0;
+      let returnFocus = null;
+      let backgroundState = [];
+      let previousOverflow = '';
+
+      function currentEvent(now = new Date()) {
+        const parts = Object.fromEntries(parisClock.formatToParts(now).map(({ type, value }) => [type, value]));
+        const parisNow = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+        return routeEvents.find((event) => {
+          const previousDay = new Date(`${event.date}T12:00:00Z`);
+          previousDay.setUTCDate(previousDay.getUTCDate() - 1);
+          const starts = previousDay.toISOString().slice(0, 10) + 'T18:00';
+          return parisNow >= starts && parisNow < event.date + 'T12:00';
+        });
+      }
+
+      function refreshInvitation() {
+        const event = currentEvent();
+        invitation.hidden = !event;
+        eventLabel.hidden = !event;
+        eventLabel.textContent = event
+          ? `${parisDate.format(new Date(event.date + 'T12:00:00Z'))} · ${event.hours}`
+          : '';
+      }
+
+      function updateLinks() {
+        const origin = coordinates ? `${coordinates.latitude},${coordinates.longitude}` : originInput.value.trim();
+        dialog.querySelectorAll('[data-route-mode]').forEach((link) => {
+          const url = new URL('https://www.google.com/maps/dir/');
+          url.searchParams.set('api', '1');
+          url.searchParams.set('destination', destination.address);
+          url.searchParams.set('travelmode', link.dataset.routeMode);
+          if (origin) url.searchParams.set('origin', origin);
+          link.href = url.href;
+        });
+        const uber = new URL('https://m.uber.com/ul/');
+        uber.searchParams.set('action', 'setPickup');
+        uber.searchParams.set('pickup', 'my_location');
+        uber.searchParams.set('dropoff[nickname]', destination.name);
+        uber.searchParams.set('dropoff[formatted_address]', destination.address);
+        if (Number.isFinite(destination.latitude) && Number.isFinite(destination.longitude)) {
+          uber.searchParams.set('dropoff[latitude]', String(destination.latitude));
+          uber.searchParams.set('dropoff[longitude]', String(destination.longitude));
+        }
+        document.getElementById('route-uber').href = uber.href;
+      }
+
+      function openRoutes(trigger) {
+        if (dialog.hasAttribute('open')) return;
+        returnFocus = trigger;
+        refreshInvitation();
+        updateLinks();
+        previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        if (nativeDialog) {
+          dialog.showModal();
+        } else {
+          dialog.classList.add('is-fallback');
+          dialog.setAttribute('open', '');
+          backdrop.hidden = false;
+          backgroundState = [...document.body.children].filter((element) =>
+            element !== dialog && element !== backdrop && element.tagName !== 'SCRIPT'
+          ).map((element) => {
+            const state = { element, inert: element.inert, ariaHidden: element.getAttribute('aria-hidden') };
+            element.inert = true;
+            element.setAttribute('aria-hidden', 'true');
+            return state;
+          });
+        }
+        document.getElementById('route-title').focus();
+      }
+
+      function finishClose() {
+        backdrop.hidden = true;
+        dialog.classList.remove('is-fallback');
+        backgroundState.forEach(({ element, inert, ariaHidden }) => {
+          element.inert = inert;
+          if (ariaHidden === null) element.removeAttribute('aria-hidden');
+          else element.setAttribute('aria-hidden', ariaHidden);
+        });
+        backgroundState = [];
+        document.body.style.overflow = previousOverflow;
+        const target = returnFocus && returnFocus.isConnected && !returnFocus.closest('[hidden]')
+          ? returnFocus : document.querySelector('.site-footer [data-route-open]');
+        target.focus({ preventScroll: true });
+      }
+
+      function closeRoutes() {
+        if (!dialog.hasAttribute('open')) return;
+        if (nativeDialog) dialog.close();
+        else {
+          dialog.removeAttribute('open');
+          finishClose();
+        }
+      }
+
+      document.querySelectorAll('[data-route-open]').forEach((button) => {
+        button.addEventListener('click', () => openRoutes(button));
+      });
+      document.getElementById('route-close').addEventListener('click', closeRoutes);
+      backdrop.addEventListener('click', closeRoutes);
+      dialog.addEventListener('close', finishClose);
+      dialog.addEventListener('cancel', (event) => { event.preventDefault(); closeRoutes(); });
+      document.addEventListener('keydown', (event) => {
+        if (!dialog.hasAttribute('open')) return;
+        if (event.key === 'Escape') { event.preventDefault(); closeRoutes(); return; }
+        if (event.key !== 'Tab') return;
+        const controls = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])')];
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !controls.includes(document.activeElement))) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !controls.includes(document.activeElement))) {
+          event.preventDefault(); first.focus();
+        }
+      });
+      document.addEventListener('focusin', (event) => {
+        if (!nativeDialog && dialog.hasAttribute('open') && !dialog.contains(event.target)) {
+          document.getElementById('route-title').focus();
+        }
+      });
+      originInput.addEventListener('input', () => {
+        requestNumber += 1;
+        coordinates = null;
+        locateButton.disabled = false;
+        status.textContent = originInput.value.trim()
+          ? 'Départ saisi pour Google Maps. Départ à vérifier dans Uber.'
+          : 'Tu peux aussi choisir ton départ directement dans l’application.';
+        updateLinks();
+      });
+      document.getElementById('route-clear').addEventListener('click', () => {
+        requestNumber += 1;
+        coordinates = null;
+        originInput.value = '';
+        locateButton.disabled = false;
+        status.textContent = 'Départ effacé. Tu peux le choisir dans l’application ou en saisir un autre.';
+        updateLinks();
+        originInput.focus();
+      });
+      locateButton.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          status.textContent = 'Localisation indisponible. Saisis ton départ ou choisis-le dans l’application.';
+          return;
+        }
+        const thisRequest = ++requestNumber;
+        coordinates = null;
+        updateLinks();
+        locateButton.disabled = true;
+        status.textContent = 'Localisation en cours…';
+        navigator.geolocation.getCurrentPosition((position) => {
+          if (thisRequest !== requestNumber) return;
+          coordinates = { latitude: position.coords.latitude, longitude: position.coords.longitude };
+          originInput.value = '';
+          locateButton.disabled = false;
+          status.textContent = 'Position prête pour Google Maps. Elle reste uniquement en mémoire sur cette page.';
+          updateLinks();
+        }, (error) => {
+          if (thisRequest !== requestNumber) return;
+          locateButton.disabled = false;
+          status.textContent = error.code === 1
+            ? 'Localisation refusée. Tu peux saisir ton départ ou ouvrir un trajet sans localisation.'
+            : 'Localisation impossible pour le moment. Saisis ton départ ou choisis-le dans l’application.';
+        }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
+      });
+      refreshInvitation();
+      updateLinks();
+      window.setInterval(refreshInvitation, 60000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) refreshInvitation();
+      });
+      window.addEventListener('pageshow', refreshInvitation);
+    })();
+
     // Les éditions terminées cèdent leur place au prochain événement.
     const events = [...document.querySelectorAll('.event')];
     const now = Date.now();
@@ -363,3 +681,4 @@
   </script>
 </body>
 </html>
+
