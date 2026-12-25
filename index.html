@@ -350,6 +350,7 @@
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .footer-logo { display: block; width: 12rem; height: auto; }
     @media (max-width: 46rem) {
+      html { scroll-padding-top: 4rem; }
       .wrap { width: calc(100% - 2rem); }
       .site-header { padding-block: 1rem; }
       .header-logo { width: 8.5rem; }
@@ -366,6 +367,15 @@
       .event-rail { grid-template-columns: 1fr auto; gap: 1rem; margin-top: 2.5rem; padding: 1.2rem; }
       .line-up { grid-column: 1 / -1; grid-row: 2; padding-top: .6rem; border-top: 1px solid #fff3df26; color: #d3c4b8; }
       .event:nth-of-type(n) .event-rail { width: 100%; margin-inline: 0; }
+      #next { min-height: 0; justify-content: flex-start; padding-block: 1.25rem calc(3rem + env(safe-area-inset-bottom, 0px)); }
+      #next .event-label { margin-bottom: 1rem; }
+      #next time { gap: .75rem; }
+      #next .day { font-size: clamp(7.5rem, 38vw, 11rem); }
+      #next .month { font-size: clamp(1.75rem, 8vw, 3rem); }
+      #next .event-access { margin-top: 1.25rem; }
+      #next .event-route-trigger { min-height: 64px; padding-block: .6rem; }
+      #next .event-countdown { margin-top: .5rem; }
+      #next .event-rail { margin-top: 1.5rem; }
       .footer-logo { width: 10rem; }
     }
     @media (max-width: 23rem) {
@@ -446,14 +456,14 @@
     <section class="event wrap" id="next" aria-labelledby="janvier23">
       <p class="event-label label">Next event</p>
       <h2 id="janvier23"><time datetime="2027-01-23" aria-label="23 janvier"><span class="day">23</span><span class="month">Janvier</span></time></h2>
+      <div class="event-access" id="event-access">
+        <button class="event-route-trigger" type="button" data-route-open aria-haspopup="dialog" aria-controls="route-dialog">S’y rendre <span aria-hidden="true">↗</span></button>
+        <p class="event-countdown" id="event-countdown" role="timer" aria-live="off" aria-atomic="true" hidden><span class="countdown-label" id="countdown-label">Ouverture dans :</span><span class="countdown-value" id="countdown-value"></span></p>
+      </div>
       <div class="event-rail" id="line-up">
         <p class="event-meta"><span class="label">Samedi · Marseille</span><span>06h – midi</span></p>
         <p class="line-up">Line-up à venir</p>
         <a class="ticket" href="https://shotgun.live/fr/events/contre-jour-after-techno">Voir sur Shotgun</a>
-      </div>
-      <div class="event-access" id="event-access">
-        <button class="event-route-trigger" type="button" data-route-open aria-haspopup="dialog" aria-controls="route-dialog">S’y rendre <span aria-hidden="true">↗</span></button>
-        <p class="event-countdown" id="event-countdown" role="timer" aria-live="off" aria-atomic="true" hidden><span class="countdown-label" id="countdown-label">Ouverture dans :</span><span class="countdown-value" id="countdown-value"></span></p>
       </div>
     </section>
     <section class="event wrap" id="dates" aria-labelledby="janvier31">
@@ -586,6 +596,7 @@
       const countdownLabel = document.getElementById('countdown-label');
       const countdownValue = document.getElementById('countdown-value');
       const eventSections = [...document.querySelectorAll('.event')];
+      const mobileProgramme = window.matchMedia('(max-width: 46rem)');
       const dialog = document.getElementById('route-dialog');
       const backdrop = document.getElementById('route-backdrop');
       const eventLabel = document.getElementById('route-event');
@@ -657,7 +668,7 @@
         document.querySelector('nav a[href="#dates"]').hidden = !laterEvent;
         if (nextEvent) {
           nextEvent.id = 'next';
-          if (eventAccess.parentElement !== nextEvent) nextEvent.appendChild(eventAccess);
+          positionEventAccess(nextEvent);
           const label = nextEvent.querySelector('.event-label');
           label.textContent = 'Next event';
           label.hidden = false;
@@ -674,6 +685,16 @@
           const label = laterEvent.querySelector('.event-label');
           label.textContent = 'Les dates';
           label.hidden = false;
+        }
+      }
+
+      function positionEventAccess(section = eventSections.find((element) => element.id === 'next' && !element.hidden)) {
+        if (!section) return;
+        const rail = section.querySelector('.event-rail');
+        if (mobileProgramme.matches) {
+          if (eventAccess.parentElement !== section || eventAccess.nextElementSibling !== rail) section.insertBefore(eventAccess, rail);
+        } else if (eventAccess.parentElement !== section || section.lastElementChild !== eventAccess) {
+          section.appendChild(eventAccess);
         }
       }
 
@@ -847,6 +868,8 @@
       refreshRouteContext();
       refreshCountdown();
       updateLinks();
+      if (mobileProgramme.addEventListener) mobileProgramme.addEventListener('change', () => positionEventAccess());
+      else mobileProgramme.addListener(() => positionEventAccess());
       window.setInterval(refreshCountdown, 1000);
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
