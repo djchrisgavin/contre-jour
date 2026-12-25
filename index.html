@@ -94,14 +94,20 @@
       filter: brightness(0) drop-shadow(0 0 1px #fff3d4d9) drop-shadow(0 0 12px #fff3d440);
     }
     .hero-subtitle { margin-top: 1.4rem; text-shadow: 0 2px 12px #180503; }
+    .event-access {
+      width: min(100%, 38rem);
+      margin: 2.5rem auto 0;
+      text-align: center;
+    }
     .event-countdown {
-      margin-top: .75rem;
-      font: 500 .78rem/1.5 var(--mono);
+      margin-top: 1rem;
+      font: 600 .875rem/1.6 var(--mono);
       font-variant-numeric: tabular-nums;
       letter-spacing: .015em;
       text-shadow: 0 2px 12px #180503;
     }
-    .route-invitation { margin-top: .65rem; }
+    .countdown-label { display: block; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; }
+    .countdown-value { font-size: clamp(1.2rem, 4vw, 1.75rem); }
     .route-trigger {
       display: inline-flex;
       align-items: center;
@@ -118,20 +124,44 @@
       text-shadow: 0 2px 12px #180503;
     }
     .route-trigger:hover { color: #ffb79b; }
+    .event-route-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(.75rem, 3vw, 1.5rem);
+      width: 100%;
+      min-height: 88px;
+      padding: .8rem 0;
+      border: 0;
+      border-bottom: 2px solid currentColor;
+      border-radius: 0;
+      color: var(--black);
+      background: transparent;
+      font: 950 clamp(2rem, 6vw, 4rem)/1.1 var(--display);
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+      text-shadow: 0 0 20px #fff3df70;
+      cursor: pointer;
+    }
+    .event-route-trigger span { font-family: system-ui, sans-serif; font-weight: 400; }
+    .event-route-trigger:hover { color: var(--paper); text-shadow: 0 2px 16px #180503; }
     .route-dialog {
-      width: min(36rem, calc(100% - 2rem));
+      width: min(62rem, calc(100% - 2rem));
       max-height: calc(100vh - 2rem);
       max-height: calc(100dvh - 2rem);
       overflow-y: auto;
-      padding: clamp(1.25rem, 4vw, 2rem);
-      border: 1px solid #fff3df40;
+      overscroll-behavior: contain;
+      padding: clamp(1.1rem, 4vw, 3rem);
+      border: 0;
       border-radius: 0;
-      color: var(--paper);
-      background: #100b0a;
-      box-shadow: 0 1.5rem 6rem #0009;
+      color: #29100c;
+      color-scheme: light;
+      background: radial-gradient(ellipse at 100% 0, #ffae8380, transparent 55%), #fff3df;
+      box-shadow: 0 1.5rem 6rem #1c03065c;
     }
+    .route-dialog :focus-visible { outline-color: #9c2a15; }
     .route-dialog:not([open]) { display: none; }
-    .route-dialog::backdrop { background: #080302c9; }
+    .route-dialog::backdrop { background: #21050480; backdrop-filter: blur(10px); }
     .route-dialog.is-fallback {
       position: fixed;
       z-index: 31;
@@ -139,57 +169,75 @@
       margin: 0;
       transform: translate(-50%, -50%);
     }
-    .route-backdrop { position: fixed; z-index: 30; inset: 0; background: #080302c9; }
-    .route-dialog-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-    .route-dialog h2 { font-size: clamp(1.4rem, 5vw, 1.8rem); line-height: 1.2; }
+    .route-backdrop { position: fixed; z-index: 30; inset: 0; background: #210504b3; backdrop-filter: blur(10px); }
+    .route-dialog-heading { position: sticky; top: 0; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding-bottom: .8rem; background: #fff3dff5; }
+    .route-kicker { font: 600 .7rem/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .route-dialog h2 { margin-top: .5rem; font: 950 clamp(2.1rem, 6vw, 4.5rem)/1 var(--display); letter-spacing: -.06em; text-transform: uppercase; }
+    .route-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 3rem); margin-top: 2rem; }
     .route-close, .route-action {
       min-height: 44px;
       min-width: 44px;
       padding: .6rem .75rem;
-      border: 1px solid #fff3df50;
+      border: 1px solid #9a5c453b;
       border-radius: 0;
       background: transparent;
       color: inherit;
       font: 500 .85rem/1.4 var(--mono);
       cursor: pointer;
     }
-    .route-close { flex-shrink: 0; margin-top: -.5rem; font-size: 1.1rem; }
-    .route-close:hover, .route-action:hover { background: #fff3df14; }
-    .route-event { margin-top: .75rem; color: #ffb79b; font-size: .9rem; }
-    .route-address { margin-block: 1rem 1.5rem; font-style: normal; }
-    .route-address strong { display: block; }
-    .route-origin-label { display: block; margin-bottom: .5rem; font-size: .9rem; }
+    .route-close { flex-shrink: 0; border-radius: 50%; border: 0; background: #ffffff70; font-size: 1.25rem; }
+    .route-close:hover, .route-action:hover { background: #f0cbb4; }
+    .route-event { margin-top: .75rem; color: #9c2a15; font: 600 .8rem/1.5 var(--mono); }
+    .route-address { margin-block: .5rem 1.5rem; font-size: .95rem; line-height: 1.6; font-style: normal; }
+    .route-address strong { display: block; margin-bottom: .35rem; font: 950 clamp(1.8rem, 4vw, 2.7rem)/1.1 var(--display); letter-spacing: -.04em; }
+    .route-origin-label { display: block; margin-bottom: .5rem; font-size: .85rem; font-weight: 650; }
     .route-origin {
       width: 100%;
       min-height: 44px;
       padding: .7rem .75rem;
-      border: 1px solid #fff3df70;
+      border: 0;
+      border-bottom: 1px solid #9a5c4580;
       border-radius: 0;
-      background: #fff3df08;
+      background: #ffffff70;
       color: inherit;
       font: inherit;
     }
     .route-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .75rem; }
+    #route-locate { display: inline-flex; align-items: center; gap: .5rem; border-color: #a4301b; background: #a4301b; color: #fff3df; }
+    #route-locate:hover { background: #7e2110; }
+    #route-clear { border-color: transparent; padding-inline: 0; font-size: .75rem; text-decoration: underline; text-underline-offset: .25em; }
+    .route-locate-icon { width: 1.1rem; height: 1.1rem; }
     .route-action:disabled { cursor: progress; opacity: .6; }
-    .route-status { min-height: 2.8em; margin-top: .8rem; color: #d3c4b8; font-size: .85rem; }
-    .route-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-block: 1rem; }
+    .route-status { min-height: 2.8em; margin-top: .8rem; color: #77564a; font-size: .75rem; }
+    .route-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-block: .75rem; }
     .route-option {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: .2rem;
-      min-height: 56px;
-      padding: .8rem;
-      border: 1px solid #fff3df40;
-      font-weight: 600;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: .65rem;
+      min-height: 86px;
+      padding: .85rem;
+      border: 1px solid transparent;
+      background: #ffffff7d;
+      font-size: .95rem;
+      font-weight: 700;
       text-decoration: none;
     }
-    .route-option:hover { border-color: #ffb79b; background: #fff3df0b; }
-    .route-option small { color: #d3c4b8; font-size: .75rem; font-weight: 400; }
-    .route-option:last-child { grid-column: 1 / -1; }
-    .route-privacy { color: #b6a99f; font-size: .75rem; line-height: 1.5; }
+    .route-option:hover { border-color: #a4301b; background: #fffdf6; }
+    .route-option small { display: block; margin-top: .15rem; color: #77564a; font-size: .65rem; font-weight: 400; }
+    .route-icon { width: 1.8rem; height: 1.8rem; color: #a4301b; }
+    .route-option:last-child { grid-column: 1 / -1; min-height: 70px; }
+    .route-note { color: #77564a; font-size: .7rem; line-height: 1.5; }
+    .route-privacy { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #9a5c4526; color: #77564a; font-size: .7rem; line-height: 1.5; }
     .site-footer .footer-inner { flex-wrap: wrap; }
-    @media (max-width: 23rem) { .route-options { grid-template-columns: 1fr; } }
+    @media (max-width: 46rem) {
+      .route-dialog { width: calc(100% - 1rem); max-height: calc(100vh - 1rem); max-height: calc(100dvh - 1rem); }
+      .route-layout { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+      .route-address { margin-bottom: 1rem; }
+      .route-option { padding: .65rem; gap: .5rem; min-height: 72px; font-size: .85rem; }
+      .route-icon { width: 1.5rem; height: 1.5rem; }
+      .route-privacy { margin-top: 1rem; }
+    }
     .hero-bottom {
       position: absolute;
       bottom: 4.5rem;
@@ -337,8 +385,6 @@
     <section class="hero wrap" aria-labelledby="titre">
       <h1 id="titre"><img class="hero-logo" src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859"></h1>
       <p class="hero-subtitle label">After party · Marseille</p>
-      <p class="event-countdown" id="event-countdown" role="timer" aria-live="off" aria-atomic="true" hidden></p>
-      <p class="route-invitation" id="route-invitation" hidden><button class="route-trigger" type="button" data-route-open aria-haspopup="dialog" aria-controls="route-dialog">Venir à l’after ↗</button></p>
       <div class="hero-bottom">
         <a class="next-summary" href="#next"><span class="label">Next event</span><time datetime="2027-01-23T06:00:00+01:00">23 janvier · 06h – midi</time></a>
         <a class="scroll-cue" href="#next">Défiler</a>
@@ -352,6 +398,10 @@
         <p class="event-meta"><span class="label">Samedi · Marseille</span><span>06h – midi</span></p>
         <p class="line-up">Line-up à venir</p>
         <a class="ticket" href="https://shotgun.live/fr/events/contre-jour-after-techno">Voir sur Shotgun</a>
+      </div>
+      <div class="event-access" id="event-access">
+        <button class="event-route-trigger" type="button" data-route-open aria-haspopup="dialog" aria-controls="route-dialog">S’y rendre <span aria-hidden="true">↗</span></button>
+        <p class="event-countdown" id="event-countdown" role="timer" aria-live="off" aria-atomic="true" hidden><span class="countdown-label" id="countdown-label">Ouverture dans :</span><span class="countdown-value" id="countdown-value"></span></p>
       </div>
     </section>
     <section class="event wrap" id="dates" aria-labelledby="janvier31">
@@ -393,24 +443,32 @@
   <div class="route-backdrop" id="route-backdrop" hidden></div>
   <dialog class="route-dialog" id="route-dialog" role="dialog" aria-modal="true" aria-labelledby="route-title" aria-describedby="route-address route-privacy">
     <div class="route-dialog-heading">
-      <h2 id="route-title" tabindex="-1">Venir à l’after</h2>
+      <div><p class="route-kicker">CONTREJOUR · Marseille</p><h2 id="route-title" tabindex="-1">S’y rendre</h2><p class="route-event" id="route-event" hidden></p></div>
       <button class="route-close" type="button" id="route-close" aria-label="Fermer l’itinéraire">×</button>
     </div>
-    <p class="route-event" id="route-event" hidden></p>
+    <div class="route-layout">
+    <div class="route-details">
+    <p class="route-kicker">Le point d’arrivée</p>
     <address class="route-address" id="route-address"><strong>ABSOLEM</strong>Voûtes de la Major<br>40 boulevard Jacques Saadé<br>13002 Marseille</address>
-    <label class="route-origin-label" for="route-origin">Ton départ pour Google Maps <span>(facultatif)</span></label>
+    <label class="route-origin-label" for="route-origin">Ton point de départ <span>(facultatif)</span></label>
     <input class="route-origin" id="route-origin" type="text" autocomplete="off" maxlength="200" placeholder="Adresse, lieu ou station">
     <div class="route-actions">
-      <button class="route-action" id="route-locate" type="button">Me localiser</button>
+      <button class="route-action" id="route-locate" type="button"><svg class="route-locate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Me localiser</button>
       <button class="route-action" id="route-clear" type="button">Effacer le départ</button>
     </div>
     <p class="route-status" id="route-status" role="status" aria-live="polite">Tu peux aussi choisir ton départ directement dans l’application.</p>
+    </div>
+    <div class="route-transport">
+    <p class="route-kicker">Comment tu viens ?</p>
     <div class="route-options" aria-label="Choisir un moyen de transport">
-      <a class="route-option" data-route-mode="walking" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=walking" target="_blank" rel="noopener noreferrer">À pied <small>Google Maps ↗</small></a>
-      <a class="route-option" data-route-mode="transit" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=transit" target="_blank" rel="noopener noreferrer">Transports <small>Google Maps ↗</small></a>
-      <a class="route-option" data-route-mode="bicycling" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=bicycling" target="_blank" rel="noopener noreferrer">Vélo <small>Google Maps ↗</small></a>
-      <a class="route-option" data-route-mode="bicycling" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=bicycling" target="_blank" rel="noopener noreferrer">Trottinette <small>Parcours vélo, à adapter aux règles locales · Google Maps ↗</small></a>
-      <a class="route-option" id="route-uber" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Bnickname%5D=ABSOLEM&amp;dropoff%5Bformatted_address%5D=40%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;dropoff%5Blatitude%5D=43.299125&amp;dropoff%5Blongitude%5D=5.365081" target="_blank" rel="noopener noreferrer">Uber <small>Départ à vérifier dans Uber ↗</small></a>
+      <a class="route-option" data-route-mode="walking" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=walking" target="_blank" rel="noopener noreferrer"><svg class="route-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="19" cy="5" r="2.5"/><path d="m12 29 4-9 5 4 1 5M8 16l5-5 5 1 4 5 5 1M18 12l-2 8-7 5"/></svg><span>À pied<small>Google Maps ↗</small></span></a>
+      <a class="route-option" data-route-mode="transit" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=transit" target="_blank" rel="noopener noreferrer"><svg class="route-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="18" height="22" rx="4"/><path d="M7 17h18M11 8h10M11 26l-3 3m13-3 3 3"/><circle cx="12" cy="21" r="1"/><circle cx="20" cy="21" r="1"/></svg><span>Transports<small>Google Maps ↗</small></span></a>
+      <a class="route-option" data-route-mode="bicycling" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=bicycling" target="_blank" rel="noopener noreferrer"><svg class="route-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="23" r="5"/><circle cx="25" cy="23" r="5"/><path d="m7 23 6-12 8 12H7l12-9m2-8h3l3 17M10 10h6"/></svg><span>Vélo<small>Google Maps ↗</small></span></a>
+      <a class="route-option" data-route-mode="bicycling" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=bicycling" target="_blank" rel="noopener noreferrer"><svg class="route-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="26" r="3"/><circle cx="26" cy="26" r="3"/><path d="M7 26h12l7-9-3-12h-5m7 12H15"/></svg><span>Trottinette<small>Parcours vélo ↗</small></span></a>
+      <a class="route-option" id="route-uber" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Bnickname%5D=ABSOLEM&amp;dropoff%5Bformatted_address%5D=40%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;dropoff%5Blatitude%5D=43.299125&amp;dropoff%5Blongitude%5D=5.365081" target="_blank" rel="noopener noreferrer"><svg class="route-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17 3-9h16l3 9v9h-4v-3H9v3H5v-9Zm0 0h22M3 14h3m20 0h3M9 20h3m8 0h3"/></svg><span>Uber<small>Ouvrir l’application ↗</small></span></a>
+    </div>
+    <p class="route-note">Trottinette : parcours vélo, à adapter aux règles locales. Le départ saisi est utilisé pour Google Maps ; dans Uber, vérifie le point de prise en charge.</p>
+    </div>
     </div>
     <p class="route-privacy" id="route-privacy">Aucune localisation au chargement, aucun enregistrement ici. Ta position reste en mémoire sur cette page et n’est transmise à Google Maps qu’à l’ouverture d’un trajet. Uber te fait confirmer le départ dans son application.</p>
   </dialog>
@@ -456,15 +514,13 @@
         { date: '2027-02-07', opensAt: '2027-02-07T05:00:00+01:00', endsAt: '2027-02-07T12:00:00+01:00' },
         { date: '2027-02-21', opensAt: '2027-02-21T05:00:00+01:00', endsAt: '2027-02-21T12:00:00+01:00' }
       ];
-      const parisClock = new Intl.DateTimeFormat('fr-FR', {
-        timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
-        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-      });
       const parisDate = new Intl.DateTimeFormat('fr-FR', {
         timeZone: 'Europe/Paris', weekday: 'long', day: 'numeric', month: 'long'
       });
-      const invitation = document.getElementById('route-invitation');
+      const eventAccess = document.getElementById('event-access');
       const countdown = document.getElementById('event-countdown');
+      const countdownLabel = document.getElementById('countdown-label');
+      const countdownValue = document.getElementById('countdown-value');
       const eventSections = [...document.querySelectorAll('.event')];
       const dialog = document.getElementById('route-dialog');
       const backdrop = document.getElementById('route-backdrop');
@@ -503,13 +559,14 @@
         const eventKey = state.event ? state.event.date : 'ended';
         if (eventKey !== programmeEventKey) {
           refreshProgramme(nowMs);
-          refreshInvitation();
+          refreshRouteContext();
           programmeEventKey = eventKey;
         }
         countdown.hidden = state.phase === 'ended';
-        countdown.textContent = state.phase === 'ended' ? '' : state.phase === 'open'
-          ? 'Portes ouvertes · jusqu’à midi'
-          : `Ouverture dans ${formatCountdown(state.seconds)}`;
+        countdownLabel.textContent = state.phase === 'open' ? 'Portes ouvertes' : 'Ouverture dans :';
+        countdownValue.textContent = state.phase === 'ended' ? '' : state.phase === 'open'
+          ? 'Jusqu’à midi'
+          : formatCountdown(state.seconds);
       }
 
       function refreshProgramme(nowMs) {
@@ -527,6 +584,7 @@
         const upcoming = eventSections.filter((section) => !section.hidden);
         const nextEvent = upcoming[0];
         const laterEvent = upcoming[1];
+        eventAccess.hidden = !nextEvent;
         document.querySelector('.next-summary').hidden = !nextEvent;
         document.querySelector('.scroll-cue').hidden = !nextEvent;
         document.querySelector('nav a[href="#next"]').hidden = !nextEvent;
@@ -535,6 +593,7 @@
         document.querySelector('nav a[href="#dates"]').hidden = !laterEvent;
         if (nextEvent) {
           nextEvent.id = 'next';
+          if (eventAccess.parentElement !== nextEvent) nextEvent.appendChild(eventAccess);
           const label = nextEvent.querySelector('.event-label');
           label.textContent = 'Next event';
           label.hidden = false;
@@ -554,20 +613,8 @@
         }
       }
 
-      function currentEvent(now = new Date()) {
-        const parts = Object.fromEntries(parisClock.formatToParts(now).map(({ type, value }) => [type, value]));
-        const parisNow = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
-        return routeEvents.find((event) => {
-          const previousDay = new Date(`${event.date}T12:00:00Z`);
-          previousDay.setUTCDate(previousDay.getUTCDate() - 1);
-          const starts = previousDay.toISOString().slice(0, 10) + 'T18:00';
-          return parisNow >= starts && parisNow < event.date + 'T12:00';
-        });
-      }
-
-      function refreshInvitation() {
-        const event = currentEvent();
-        invitation.hidden = !event;
+      function refreshRouteContext() {
+        const event = countdownState(routeEvents, Date.now()).event;
         eventLabel.hidden = !event;
         eventLabel.textContent = event
           ? `${parisDate.format(new Date(event.opensAt))} · ${event.opensAt.slice(11, 13)}h – midi`
@@ -599,7 +646,7 @@
       function openRoutes(trigger) {
         if (dialog.hasAttribute('open')) return;
         returnFocus = trigger;
-        refreshInvitation();
+        refreshRouteContext();
         updateLinks();
         previousOverflow = document.body.style.overflow;
         document.body.style.overflow = 'hidden';
@@ -713,19 +760,18 @@
             : 'Localisation impossible pour le moment. Saisis ton départ ou choisis-le dans l’application.';
         }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 60000 });
       });
-      refreshInvitation();
+      refreshRouteContext();
       refreshCountdown();
       updateLinks();
-      window.setInterval(refreshInvitation, 60000);
       window.setInterval(refreshCountdown, 1000);
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
-          refreshInvitation();
+          refreshRouteContext();
           refreshCountdown();
         }
       });
       window.addEventListener('pageshow', () => {
-        refreshInvitation();
+        refreshRouteContext();
         refreshCountdown();
       });
     })();
