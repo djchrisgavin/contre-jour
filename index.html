@@ -159,21 +159,13 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       border: 0;
-      color: #210c08;
-      color-scheme: light;
-      background: #e9b18b;
+      color: var(--paper);
+      color-scheme: dark;
+      background: #210504;
       isolation: isolate;
     }
-    .route-dialog::before {
-      content: "";
-      position: fixed;
-      z-index: -1;
-      inset: 0;
-      pointer-events: none;
-      background: radial-gradient(ellipse at 50% 45%, #fff8e7f2 12%, #fff3dfd9 40%, #fff3df70 75%),
-        url("lumiere-rouge.jpg") center / cover no-repeat;
-    }
-    .route-dialog :focus-visible { outline: 2px solid #842714; outline-offset: 5px; }
+    .route-light-scene { z-index: -1; }
+    .route-dialog :focus-visible { outline: 2px solid var(--paper); outline-offset: 5px; box-shadow: 0 0 0 7px #0c080780; }
     .route-dialog:not([open]) { display: none; }
     .route-dialog::backdrop { background: #21050480; }
     .route-dialog.is-fallback { z-index: 31; }
@@ -187,10 +179,9 @@
       justify-content: space-between;
       gap: 1rem;
       padding: .8rem clamp(1rem, 3vw, 2.5rem);
-      background: linear-gradient(#fff3dff0, #fff3dfb3);
-      backdrop-filter: blur(12px);
+      background: linear-gradient(#140504cf, #14050422);
     }
-    .route-brand { width: clamp(7rem, 13vw, 10rem); height: auto; filter: brightness(0); }
+    .route-brand { width: clamp(7rem, 13vw, 10rem); height: auto; filter: drop-shadow(0 1px 5px #14050499); }
     .route-close {
       display: grid;
       place-items: center;
@@ -198,16 +189,16 @@
       width: 44px;
       height: 44px;
       padding: 0;
-      border: 1px solid #210c0833;
+      border: 1px solid #fff3df66;
       border-radius: 50%;
       color: inherit;
-      background: #fff3df80;
+      background: #14050455;
       font: 400 1.4rem/1 system-ui, sans-serif;
       cursor: pointer;
     }
-    .route-close:hover { background: #fff8ee; }
+    .route-close:hover { background: #140504aa; }
     .route-experience { width: min(100% - 3rem, 68rem); margin-inline: auto; padding-block: 1.5rem 2rem; text-align: center; }
-    .route-destination { position: relative; }
+    .route-destination { position: relative; text-shadow: 0 2px 6px #160403, 0 0 18px #160403; }
     .route-orbit {
       position: relative;
       display: grid;
@@ -215,19 +206,23 @@
       width: clamp(3.25rem, 6vw, 5rem);
       aspect-ratio: 1;
       margin: .5rem auto 1.3rem;
-      border: 1px solid #8e3b234d;
+      border: 1px solid #fff3df66;
       border-radius: 50%;
-      background: #fffaf080;
-      box-shadow: 0 0 0 .7rem #fff3df40, 0 0 0 1.4rem #fff3df26, 0 0 5rem 1rem #fff5dd;
+      background: #0c0807df;
+      box-shadow: 0 0 0 .7rem #fff3df12, 0 0 0 1.4rem #fff3df0a, 0 0 4rem #fff3df33;
     }
     .route-orbit svg { width: 56%; height: 56%; }
     .route-dialog h2 { font: 600 .7rem/1.5 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
     .route-address { margin-top: .35rem; font-size: .85rem; line-height: 1.55; font-style: normal; }
-    .route-address strong { display: block; margin-bottom: .6rem; font: 950 clamp(3.2rem, 10vw, 8rem)/.95 var(--display); letter-spacing: -.065em; }
+    .route-address strong { display: block; margin-bottom: .6rem; color: var(--black); font: 950 clamp(3.2rem, 10vw, 8rem)/.95 var(--display); letter-spacing: -.065em; -webkit-text-stroke: .5px #fff0d666; text-shadow: 0 0 22px #fff0c04d; }
     .route-address .route-street { display: inline-block; }
     .route-event { margin-top: .65rem; font: 600 .75rem/1.5 var(--mono); letter-spacing: .03em; }
+    .route-ticket-block { margin-top: 1rem; text-align: center; text-shadow: 0 2px 6px #160403, 0 0 18px #160403; }
+    .route-ticket-prompt { margin-bottom: .4rem; font-size: .75rem; }
+    .route-ticket { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 48px; padding: .7rem 1.25rem; border: 1px solid #fff3df80; border-radius: 999px; background: var(--paper); color: var(--black); font: 700 .8rem/1.4 var(--mono); text-decoration: none; text-shadow: none; }
+    .route-ticket:hover { background: #fffdf6; box-shadow: 0 0 25px #fff3df66; }
     .route-transport { margin-top: 2rem; }
-    .route-kicker { font: 600 .7rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .route-kicker { font: 600 .7rem/1.5 var(--mono); letter-spacing: .1em; text-transform: uppercase; text-shadow: 0 2px 6px #160403, 0 0 18px #160403; }
     .route-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.5rem, 2vw, 1.5rem); max-width: 56rem; margin: 1.2rem auto 0; }
     .route-option {
       display: flex;
@@ -241,34 +236,35 @@
       font-weight: 750;
       line-height: 1.3;
       text-decoration: none;
+      text-shadow: 0 2px 6px #160403, 0 0 18px #160403;
     }
     .route-mode-disc {
       display: grid;
       place-items: center;
       width: clamp(4.5rem, 9vw, 7.5rem);
       aspect-ratio: 1;
-      border: 1px solid #632a1940;
+      border: 1px solid #fff3df66;
       border-radius: 50%;
-      background: #fff8e9a6;
-      box-shadow: 0 .6rem 2rem #8c24130a;
+      background: #0c0807df;
+      box-shadow: 0 0 2rem #fff3df12;
       transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
     }
     .route-icon { width: 48%; height: 48%; stroke-width: 1.35; }
-    .route-option:hover .route-mode-disc, .route-option:focus-visible .route-mode-disc { transform: translateY(-5px); background: #fffaf0; box-shadow: 0 .8rem 2.5rem #8c241326; }
+    .route-option:hover .route-mode-disc, .route-option:focus-visible .route-mode-disc { transform: translateY(-5px); background: #2b0805; box-shadow: 0 0 2rem #fff3df40; }
     .route-option small { display: block; margin-top: .25rem; font: 400 .6rem/1.4 var(--mono); }
-    .route-note { margin: 1.2rem auto 0; max-width: 35rem; font-size: .65rem; line-height: 1.6; }
-    .route-start { max-width: 30rem; margin: 1.5rem auto 0; }
+    .route-note { margin: 1.2rem auto 0; max-width: 35rem; font-size: .65rem; line-height: 1.6; text-shadow: 0 2px 6px #160403, 0 0 18px #160403; }
+    .route-start { max-width: 30rem; margin: 1.5rem auto 0; text-shadow: 0 2px 6px #160403, 0 0 18px #160403; }
     .route-action {
       min-height: 44px;
       padding: .55rem 1rem;
-      border: 1px solid #632a1940;
+      border: 1px solid #fff3df66;
       border-radius: 999px;
       color: inherit;
-      background: #fff3df66;
+      background: #140504aa;
       font: 600 .75rem/1.4 var(--mono);
       cursor: pointer;
     }
-    .route-action:hover { background: #fffaf0; }
+    .route-action:hover { background: #2b0805; }
     .route-action:disabled { cursor: progress; opacity: .6; }
     #route-locate { display: inline-flex; align-items: center; gap: .55rem; }
     .route-locate-icon { width: 1.1rem; height: 1.1rem; }
@@ -277,14 +273,14 @@
     .route-custom summary::-webkit-details-marker { display: none; }
     .route-custom summary::after { content: "+"; font-size: 1rem; }
     .route-custom[open] summary::after { content: "−"; }
-    .route-custom-fields { padding: .75rem; text-align: left; background: #fff8ed8c; }
+    .route-custom-fields { padding: .75rem; text-align: left; background: #140504df; }
     .route-custom:not([open]) .route-custom-fields { display: none; }
     .route-origin-label { display: block; margin-bottom: .5rem; font-size: .75rem; }
-    .route-origin { width: 100%; min-height: 44px; padding: .7rem .75rem; border: 0; border-bottom: 1px solid #632a1966; border-radius: 0; background: #fffaf0b3; color: inherit; font: inherit; }
+    .route-origin { width: 100%; min-height: 44px; padding: .7rem .75rem; border: 0; border-bottom: 1px solid #fff3df80; border-radius: 0; background: #fff3df0d; color: inherit; font: inherit; }
     #route-clear { margin-top: .5rem; border: 0; padding-inline: 0; background: transparent; text-decoration: underline; text-underline-offset: .25em; }
     .route-status { margin-top: .5rem; font-size: .75rem; line-height: 1.5; }
     .route-status:empty { margin: 0; }
-    .route-privacy { max-width: 38rem; margin: 1rem auto 0; font-size: .6rem; line-height: 1.6; }
+    .route-privacy { max-width: 38rem; margin: 1rem auto 0; font-size: .6rem; line-height: 1.6; text-shadow: 0 2px 6px #160403, 0 0 18px #160403; }
     .site-footer .footer-inner { flex-wrap: wrap; }
     @media (max-width: 46rem) {
       .route-dialog-heading { padding-block: .5rem; }
@@ -508,6 +504,7 @@
 
   <div class="route-backdrop" id="route-backdrop" hidden></div>
   <dialog class="route-dialog" id="route-dialog" role="dialog" aria-modal="true" aria-labelledby="route-title" aria-describedby="route-address route-privacy">
+    <div class="light-scene route-light-scene" aria-hidden="true"></div>
     <div class="route-dialog-heading">
       <img class="route-brand" src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859">
       <button class="route-close" type="button" id="route-close" aria-label="Fermer l’itinéraire">×</button>
@@ -518,6 +515,10 @@
         <h2 id="route-title" tabindex="-1">Direction Absolem</h2>
         <address class="route-address" id="route-address"><strong>ABSOLEM</strong>Voûtes de la Major<br><span class="route-street">40 boulevard Jacques Saadé</span> · 13002 Marseille</address>
         <p class="route-event" id="route-event" hidden></p>
+      </div>
+      <div class="route-ticket-block" id="route-ticket-block">
+        <p class="route-ticket-prompt">Pas encore ta place ?</p>
+        <a class="route-ticket" id="route-ticket" href="https://shotgun.live/fr/events/contre-jour-after-techno" target="_blank" rel="noopener noreferrer">Prendre ma place <span aria-hidden="true">↗</span></a>
       </div>
       <div class="route-transport">
         <p class="route-kicker">Comment tu viens ?</p>
@@ -692,6 +693,17 @@
         eventLabel.textContent = event
           ? `${parisDate.format(new Date(event.opensAt))} · ${event.opensAt.slice(11, 13)}h – midi`
           : '';
+        const section = event && eventSections.find((element) => element.querySelector('time').dateTime.slice(0, 10) === event.date);
+        const source = section && section.querySelector('.ticket');
+        const ticket = document.getElementById('route-ticket');
+        document.getElementById('route-ticket-block').hidden = !source;
+        if (source) {
+          ticket.href = source.href;
+          ticket.setAttribute('aria-label', `Prendre ma place pour le ${parisDate.format(new Date(event.opensAt))} sur Shotgun`);
+        } else {
+          ticket.removeAttribute('href');
+          ticket.removeAttribute('aria-label');
+        }
       }
 
       function updateLinks() {
