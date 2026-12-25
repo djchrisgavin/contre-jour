@@ -300,6 +300,7 @@
       gap: 1.5rem;
     }
     .hero-bottom time { display: block; margin-top: .35rem; font-size: 1.25rem; font-weight: 650; }
+    .next-night { display: block; margin-top: .35rem; font: 500 .7rem/1.4 var(--mono); }
     .hero-bottom a { text-decoration: none; text-shadow: 0 2px 10px #150604; }
     .scroll-cue { font: 500 .875rem/1.4 var(--mono); text-transform: uppercase; text-underline-offset: .3em; }
     .event {
@@ -312,6 +313,7 @@
       padding-block: 7rem 5rem;
     }
     .event-label { margin-bottom: 2rem; text-shadow: 0 2px 12px #150604; }
+    .event-night { margin-top: 1.5rem; text-align: center; font: 600 .75rem/1.5 var(--mono); text-shadow: 0 2px 6px #160403, 0 0 18px #160403; }
     .event time { display: flex; align-items: baseline; justify-content: center; gap: clamp(1rem, 3vw, 3rem); text-transform: uppercase; }
     .day {
       color: var(--black);
@@ -372,7 +374,8 @@
       #next time { gap: .75rem; }
       #next .day { font-size: clamp(7.5rem, 38vw, 11rem); }
       #next .month { font-size: clamp(1.75rem, 8vw, 3rem); }
-      #next .event-access { margin-top: 1.25rem; }
+      #next .event-night { margin-top: .75rem; font-size: .7rem; }
+      #next .event-access { margin-top: 1rem; }
       #next .event-route-trigger { min-height: 64px; padding-block: .6rem; }
       #next .event-countdown { margin-top: .5rem; }
       #next .event-rail { margin-top: 1.5rem; }
@@ -448,7 +451,7 @@
       <h1 id="titre"><img class="hero-logo" src="logo-contrejour.svg" alt="CONTREJOUR" width="22500" height="2859"></h1>
       <p class="hero-subtitle label">After party · Marseille</p>
       <div class="hero-bottom">
-        <a class="next-summary" href="#next"><span class="label">Next event</span><time datetime="2027-01-23T06:00:00+01:00">23 janvier · 06h – midi</time></a>
+        <a class="next-summary" href="#next"><span class="label">Next event</span><time datetime="2027-01-23T06:00:00+01:00">23 janvier · 06h – midi</time><span class="next-night">Nuit du vendredi au samedi</span></a>
         <a class="scroll-cue" href="#next">Défiler</a>
       </div>
     </section>
@@ -456,6 +459,7 @@
     <section class="event wrap" id="next" aria-labelledby="janvier23">
       <p class="event-label label">Next event</p>
       <h2 id="janvier23"><time datetime="2027-01-23" aria-label="23 janvier"><span class="day">23</span><span class="month">Janvier</span></time></h2>
+      <p class="event-night">Nuit du vendredi au samedi</p>
       <div class="event-access" id="event-access">
         <button class="event-route-trigger" type="button" data-route-open aria-haspopup="dialog" aria-controls="route-dialog">S’y rendre <span aria-hidden="true">↗</span></button>
         <p class="event-countdown" id="event-countdown" role="timer" aria-live="off" aria-atomic="true" hidden><span class="countdown-label" id="countdown-label">Ouverture dans :</span><span class="countdown-value" id="countdown-value"></span></p>
@@ -469,6 +473,7 @@
     <section class="event wrap" id="dates" aria-labelledby="janvier31">
       <p class="event-label label">Les dates</p>
       <h2 id="janvier31"><time datetime="2027-01-31" aria-label="31 janvier"><span class="day">31</span><span class="month">Janvier</span></time></h2>
+      <p class="event-night">Nuit du samedi au dimanche</p>
       <div class="event-rail">
         <p class="event-meta"><span class="label">Dimanche · Marseille</span><span>05h – midi</span></p>
         <p class="line-up">Line-up à venir</p>
@@ -478,6 +483,7 @@
     <section class="event wrap" aria-labelledby="fevrier7">
       <p class="event-label label" hidden></p>
       <h2 id="fevrier7"><time datetime="2027-02-07" aria-label="7 février"><span class="day">07</span><span class="month">Février</span></time></h2>
+      <p class="event-night">Nuit du samedi au dimanche</p>
       <div class="event-rail">
         <p class="event-meta"><span class="label">Dimanche · Marseille</span><span>05h – midi</span></p>
         <p class="line-up">Line-up à venir</p>
@@ -487,6 +493,7 @@
     <section class="event wrap" aria-labelledby="fevrier21">
       <p class="event-label label" hidden></p>
       <h2 id="fevrier21"><time datetime="2027-02-21" aria-label="21 février"><span class="day">21</span><span class="month">Février</span></time></h2>
+      <p class="event-night">Nuit du samedi au dimanche</p>
       <div class="event-rail">
         <p class="event-meta"><span class="label">Dimanche · Marseille</span><span>05h – midi</span></p>
         <p class="line-up">Line-up à venir</p>
@@ -678,6 +685,7 @@
           const summary = document.querySelector('.next-summary time');
           summary.dateTime = date.dateTime;
           summary.textContent = date.getAttribute('aria-label') + ' · ' + hours;
+          document.querySelector('.next-night').textContent = nextEvent.querySelector('.event-night').textContent;
           if (!laterEvent) label.id = 'dates';
         }
         if (laterEvent) {
@@ -700,11 +708,12 @@
 
       function refreshRouteContext() {
         const event = countdownState(routeEvents, Date.now()).event;
+        const section = event && eventSections.find((element) => element.querySelector('time').dateTime.slice(0, 10) === event.date);
+        const night = section && section.querySelector('.event-night').textContent;
         eventLabel.hidden = !event;
         eventLabel.textContent = event
-          ? `${parisDate.format(new Date(event.opensAt))} · ${event.opensAt.slice(11, 13)}h – midi`
+          ? `${parisDate.format(new Date(event.opensAt))} · ${event.opensAt.slice(11, 13)}h – midi${night ? ' · ' + night : ''}`
           : '';
-        const section = event && eventSections.find((element) => element.querySelector('time').dateTime.slice(0, 10) === event.date);
         const source = section && section.querySelector('.ticket');
         const ticket = document.getElementById('route-ticket');
         document.getElementById('route-ticket-block').hidden = !source;
