@@ -375,12 +375,13 @@
       z-index: -1;
       inset: -.5rem -.75rem;
       pointer-events: none;
-      background: radial-gradient(ellipse farthest-corner at 50% 60%, #fff3dfcf 0%, #fff3dfb3 65%, #fff3df66 85%, transparent 100%);
+      background: radial-gradient(ellipse closest-side at center, #fff3dfcf 0%, #fff3dfb3 65%, #fff3df66 85%, transparent 100%);
       filter: blur(12px);
     }
-    .route-arrival::before { inset: -.5rem -.75rem -1rem; }
-    .route-transport::before { inset: -.5rem -.75rem; }
-    .event-access::before { inset-inline: 0; }
+    .route-arrival::before { inset: -.5rem -.75rem -1rem; opacity: .35; }
+    .route-transport::before { inset: -.5rem -.75rem; opacity: .55; }
+    .event-access::before { inset-inline: 0; opacity: .65; }
+    .event-night::before, .hero-subtitle::before { opacity: .6; }
     .route-extra::before, .event-label::before,
     .next-summary::before, .empty-state::before {
       content: "";
@@ -388,12 +389,13 @@
       z-index: -1;
       inset: -.5rem -.75rem;
       pointer-events: none;
-      background: radial-gradient(ellipse farthest-corner at center, #140504ed 0%, #140504cc 60%, #14050466 85%, transparent 100%);
+      background: radial-gradient(ellipse closest-side at center, #140504ed 0%, #140504cc 60%, #14050466 85%, transparent 100%);
       filter: blur(12px);
     }
     .event-label::before { inset: -.2rem -.35rem; filter: blur(6px); }
-    .event-label, .empty-state, .hero-bottom .next-summary { color: var(--paper); }
-    .route-extra { margin-inline: auto; max-width: 42rem; color: var(--paper); }
+    .event-label, .empty-state, .hero-bottom .next-summary { color: var(--paper); text-shadow: 0 1px 1px #140504, 0 0 2px #140504; }
+    .route-extra { margin-inline: auto; max-width: 42rem; color: var(--paper); text-shadow: 0 1px 1px #140504, 0 0 2px #140504; }
+    .route-extra .route-note { color: var(--paper); }
     @media (max-width: 46rem) {
       html { scroll-padding-top: 4rem; }
       .wrap { width: calc(100% - 2rem); }
@@ -582,9 +584,9 @@
       <a class="route-option" data-route-mode="bicycling" href="https://www.google.com/maps/dir/?api=1&amp;destination=ABSOLEM%2C%2040%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;travelmode=bicycling" target="_blank" rel="noopener noreferrer"><span class="route-mode-disc"><svg class="route-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="26" r="3"/><circle cx="26" cy="26" r="3"/><path d="M7 26h12l7-9-3-12h-5m7 12H15"/></svg></span><span>Trottinette<small>Via vélo</small></span></a>
       <a class="route-option" id="route-uber" href="https://m.uber.com/ul/?action=setPickup&amp;pickup=my_location&amp;dropoff%5Bnickname%5D=ABSOLEM&amp;dropoff%5Bformatted_address%5D=40%20boulevard%20Jacques%20Saad%C3%A9%2C%2013002%20Marseille&amp;dropoff%5Blatitude%5D=43.299125&amp;dropoff%5Blongitude%5D=5.365081" target="_blank" rel="noopener noreferrer"><span class="route-mode-disc"><svg class="route-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17 3-9h16l3 9v9h-4v-3H9v3H5v-9Zm0 0h22M3 14h3m20 0h3M9 20h3m8 0h3"/></svg></span><span>Uber<small>Application</small></span></a>
     </div>
-        <p class="route-note">Trottinette : parcours vélo, à adapter aux règles locales. Uber : départ à confirmer.</p>
       </div>
       <div class="route-extra">
+        <p class="route-note">Trottinette : parcours vélo, à adapter aux règles locales. Uber : départ à confirmer.</p>
       <div class="route-start">
         <button class="route-action" id="route-locate" type="button"><svg class="route-locate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>Depuis ma position</button>
         <details class="route-custom" id="route-custom">
