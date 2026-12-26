@@ -18,7 +18,7 @@
   const knownPaths = new Set(['/', '/index.html', '/confidentialite.html']);
   const pagePath = knownPaths.has(location.pathname) && location.pathname !== '/index.html' ? location.pathname : '/';
   const pageLocation = canonicalOrigin + pagePath;
-  const pageTitle = pagePath === '/confidentialite.html' ? 'CONTREJOUR · Confidentialité' : 'CONTREJOUR · After party Marseille';
+  const pageTitle = pagePath === '/confidentialite.html' ? 'CONTREJOUR · Confidentialité' : 'CONTREJOUR · After party';
   const disableKey = 'ga-disable-' + measurementId;
   const seenEvents = new Set();
   let choice = null;
@@ -338,21 +338,6 @@
     });
   }
 
-  function transportMode(link) {
-    const allowed = ['walking', 'transit', 'bicycle', 'scooter', 'uber'];
-    const explicit = link.getAttribute('data-analytics-transport');
-    if (allowed.includes(explicit)) return explicit;
-    if (link.id === 'route-uber') return 'uber';
-    const mode = link.getAttribute('data-route-mode');
-    if (mode === 'walking' || mode === 'transit') return mode;
-    if (mode === 'bicycling') {
-      // Existing markup has bicycle, then scooter; explicit attrs keep this stable if reordered.
-      const cycling = Array.from(document.querySelectorAll('.route-option[data-route-mode="bicycling"]'));
-      return cycling.indexOf(link) === 1 ? 'scooter' : 'bicycle';
-    }
-    return null;
-  }
-
   document.addEventListener('click', event => {
     const target = event.target && event.target.closest ? event.target : event.target?.parentElement;
     if (!target || !target.closest) return;
@@ -361,25 +346,10 @@
     const decision = target.closest('[data-analytics-choice]');
     if (decision && banner.contains(decision)) { choose(decision.getAttribute('data-analytics-choice')); return; }
     if (!hasConsent()) return;
-    const ticket = target.closest('.ticket, #route-ticket');
+    const ticket = target.closest('.ticket');
     if (ticket && visible(ticket) && ticket.hasAttribute('href')) {
-      sendEvent('ticket_click', withDate(ticket, { surface: ticket.id === 'route-ticket' ? 'directions' : 'event' }));
+      sendEvent('ticket_click', withDate(ticket, { surface: 'event' }));
       return;
-    }
-    const route = target.closest('[data-route-open]');
-    if (route) {
-      const surface = route.closest('.site-footer') ? 'footer' : 'event';
-      // The site's own click handler opens the dialog first; a failed opening is not counted.
-      setTimeout(() => {
-        const dialog = document.getElementById('route-dialog');
-        if (hasConsent() && dialog && dialog.hasAttribute('open')) sendEvent('directions_open', withDate(route, { surface }));
-      }, 0);
-      return;
-    }
-    const transport = target.closest('.route-option, #route-uber');
-    if (transport && visible(transport) && transport.hasAttribute('href')) {
-      const mode = transportMode(transport);
-      if (mode) sendEvent('transport_select', withDate(transport, { surface: 'directions', transport_mode: mode }));
     }
   });
 
